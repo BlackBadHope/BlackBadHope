@@ -19,7 +19,7 @@ Prompt-only guardrails fail in long autonomous sessions. Real safety belongs at 
 
 ## Cloud Control Plane & Production Governance Packs
 
-- **Cloud Control Plane (Multi-Host PANIC, Dashboard & Witness API):** [https://integrity.subnet.zp.ua](https://integrity.subnet.zp.ua)
+- **Cloud Control Plane (Multi-Host PANIC, Dashboard & Witness API):** [https://integrityharness.dev](https://integrityharness.dev)
 - **1-Click MCP Governance Skill Bundles (Offline Packs & Master Bundle):** [https://www.agensi.io/r/BLACKHOPE](https://www.agensi.io/r/BLACKHOPE)
 
 ---
