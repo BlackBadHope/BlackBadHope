@@ -211,7 +211,7 @@ def build_ecosystem(theme: str) -> str:
   <line x1="36" y1="56" x2="1244" y2="56" stroke="{t['border']}" stroke-width="1" />
 
   <!-- Column 1: Local OS Guardrails (3 Python stdlib MIT repos) -->
-  <text x="36" y="82" font-family="{MONO}" font-size="11" font-weight="700" letter-spacing="1.2" fill="{t['muted']}">1. LOCAL GUARDRAILS &amp; TELEMETRY (PYTHON STDLIB · 0 DEPS)</text>
+  <text x="36" y="82" font-family="{MONO}" font-size="11" font-weight="700" letter-spacing="1.1" fill="{t['muted']}">1. LOCAL GUARDRAILS (PYTHON · 0 DEPS)</text>
 
   <!-- Card 1: agent-killswitch -->
   <g transform="translate(36, 94)">
@@ -220,7 +220,7 @@ def build_ecosystem(theme: str) -> str:
     <text x="34" y="30" font-family="{MONO}" font-size="14" font-weight="700" fill="{t['text_strong']}">agent-killswitch</text>
     <text x="362" y="30" text-anchor="end" font-family="{MONO}" font-size="11.5" fill="{t['crimson']}">v0.3.1 · 66 tests</text>
     <text x="20" y="54" font-family="{SANS}" font-size="12.5" fill="{t['muted']}">OS process-tree PANIC, 5-IDE hooks &amp; firewall cutoff.</text>
-    <text x="20" y="76" font-family="{MONO}" font-size="11" fill="{t['dim']}">PyPI: integrity-killswitch · Agent resume blocked (exit 3)</text>
+    <text x="20" y="76" font-family="{MONO}" font-size="10.8" fill="{t['dim']}">PyPI: integrity-killswitch · exit 3 on agent</text>
   </g>
 
   <!-- Card 2: agent-token-forensics -->
@@ -230,7 +230,7 @@ def build_ecosystem(theme: str) -> str:
     <text x="34" y="30" font-family="{MONO}" font-size="14" font-weight="700" fill="{t['text_strong']}">agent-token-forensics</text>
     <text x="362" y="30" text-anchor="end" font-family="{MONO}" font-size="11.5" fill="{t['accent2']}">v0.1.1 · 39 tests</text>
     <text x="20" y="54" font-family="{SANS}" font-size="12.5" fill="{t['muted']}">Offline JSONL cache-bust cliffs, compaction &amp; retry loops.</text>
-    <text x="20" y="76" font-family="{MONO}" font-size="11" fill="{t['dim']}">PyPI: agent-token-forensics · 0 network calls</text>
+    <text x="20" y="76" font-family="{MONO}" font-size="10.8" fill="{t['dim']}">PyPI: agent-token-forensics · 0 network calls</text>
   </g>
 
   <!-- Card 3: evidence-gate -->
@@ -240,11 +240,11 @@ def build_ecosystem(theme: str) -> str:
     <text x="34" y="30" font-family="{MONO}" font-size="14" font-weight="700" fill="{t['text_strong']}">evidence-gate</text>
     <text x="362" y="30" text-anchor="end" font-family="{MONO}" font-size="11.5" fill="{t['amber']}">v0.1.1 · 35/36 tests</text>
     <text x="20" y="54" font-family="{SANS}" font-size="12.5" fill="{t['muted']}">SHA-256 digest-bound test ledger &amp; anti-loop FSM.</text>
-    <text x="20" y="76" font-family="{MONO}" font-size="11" fill="{t['dim']}">PyPI: integrity-evidence-gate · Stops redundant re-runs</text>
+    <text x="20" y="76" font-family="{MONO}" font-size="10.8" fill="{t['dim']}">PyPI: integrity-evidence-gate · SHA-256 cache</text>
   </g>
 
   <!-- Column 2: Harness & Platform 2.0 -->
-  <text x="466" y="82" font-family="{MONO}" font-size="11" font-weight="700" letter-spacing="1.2" fill="{t['muted']}">2. FAIL-CLOSED HARNESS &amp; PLATFORM 2.0</text>
+  <text x="466" y="82" font-family="{MONO}" font-size="11" font-weight="700" letter-spacing="1.1" fill="{t['muted']}">2. FAIL-CLOSED HARNESS &amp; PLATFORM 2.0</text>
 
   <!-- Card 4: neon-studio -->
   <g transform="translate(466, 94)">
@@ -255,7 +255,7 @@ def build_ecosystem(theme: str) -> str:
     <text x="20" y="56" font-family="{SANS}" font-size="12.5" fill="{t['muted']}">Fail-closed local Gemini coding harness.</text>
     <text x="20" y="80" font-family="{MONO}" font-size="11.5" fill="{t['text']}">• Atomic CAS patch engine &amp; GO-gate</text>
     <text x="20" y="100" font-family="{MONO}" font-size="11.5" fill="{t['text']}">• 3-stage cross-review + secret scrubber</text>
-    <text x="20" y="122" font-family="{MONO}" font-size="11" fill="{t['dim']}">Official Gemini API/CLI default · Optional Web UI</text>
+    <text x="20" y="122" font-family="{MONO}" font-size="10.8" fill="{t['dim']}">Official Gemini API/CLI · Optional Web UI</text>
   </g>
 
   <!-- Card 5: integrity-platform -->
@@ -267,7 +267,7 @@ def build_ecosystem(theme: str) -> str:
     <text x="20" y="56" font-family="{SANS}" font-size="12.5" fill="{t['muted']}">Multi-plane execution firewall &amp; witness core.</text>
     <text x="20" y="80" font-family="{MONO}" font-size="11.5" fill="{t['text']}">• integrityd local daemon (Win / Linux)</text>
     <text x="20" y="100" font-family="{MONO}" font-size="11.5" fill="{t['text']}">• Cloudflare Durable Object SQLite</text>
-    <text x="20" y="122" font-family="{MONO}" font-size="11" fill="{t['dim']}">• Ed25519 JWKS offline-verifiable audit trail</text>
+    <text x="20" y="122" font-family="{MONO}" font-size="10.8" fill="{t['dim']}">• Ed25519 JWKS offline audit trail</text>
   </g>
 
   <!-- Column 3: Global Cloud Control Plane -->

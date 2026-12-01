@@ -30,7 +30,7 @@
   <line x1="36" y1="56" x2="1244" y2="56" stroke="#CBD5E1" stroke-width="1" />
 
   <!-- Column 1: Local OS Guardrails (3 Python stdlib MIT repos) -->
-  <text x="36" y="82" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#475569">1. LOCAL GUARDRAILS &amp; TELEMETRY (PYTHON STDLIB · 0 DEPS)</text>
+  <text x="36" y="82" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.1" fill="#475569">1. LOCAL GUARDRAILS (PYTHON · 0 DEPS)</text>
 
   <!-- Card 1: agent-killswitch -->
   <g transform="translate(36, 94)">
@@ -39,7 +39,7 @@
     <text x="34" y="30" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#020617">agent-killswitch</text>
     <text x="362" y="30" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#DC2626">v0.3.1 · 66 tests</text>
     <text x="20" y="54" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">OS process-tree PANIC, 5-IDE hooks &amp; firewall cutoff.</text>
-    <text x="20" y="76" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748B">PyPI: integrity-killswitch · Agent resume blocked (exit 3)</text>
+    <text x="20" y="76" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" fill="#64748B">PyPI: integrity-killswitch · exit 3 on agent</text>
   </g>
 
   <!-- Card 2: agent-token-forensics -->
@@ -49,7 +49,7 @@
     <text x="34" y="30" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#020617">agent-token-forensics</text>
     <text x="362" y="30" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0D9488">v0.1.1 · 39 tests</text>
     <text x="20" y="54" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">Offline JSONL cache-bust cliffs, compaction &amp; retry loops.</text>
-    <text x="20" y="76" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748B">PyPI: agent-token-forensics · 0 network calls</text>
+    <text x="20" y="76" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" fill="#64748B">PyPI: agent-token-forensics · 0 network calls</text>
   </g>
 
   <!-- Card 3: evidence-gate -->
@@ -59,11 +59,11 @@
     <text x="34" y="30" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#020617">evidence-gate</text>
     <text x="362" y="30" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#D97706">v0.1.1 · 35/36 tests</text>
     <text x="20" y="54" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">SHA-256 digest-bound test ledger &amp; anti-loop FSM.</text>
-    <text x="20" y="76" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748B">PyPI: integrity-evidence-gate · Stops redundant re-runs</text>
+    <text x="20" y="76" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" fill="#64748B">PyPI: integrity-evidence-gate · SHA-256 cache</text>
   </g>
 
   <!-- Column 2: Harness & Platform 2.0 -->
-  <text x="466" y="82" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#475569">2. FAIL-CLOSED HARNESS &amp; PLATFORM 2.0</text>
+  <text x="466" y="82" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.1" fill="#475569">2. FAIL-CLOSED HARNESS &amp; PLATFORM 2.0</text>
 
   <!-- Card 4: neon-studio -->
   <g transform="translate(466, 94)">
@@ -74,7 +74,7 @@
     <text x="20" y="56" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">Fail-closed local Gemini coding harness.</text>
     <text x="20" y="80" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0F172A">• Atomic CAS patch engine &amp; GO-gate</text>
     <text x="20" y="100" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0F172A">• 3-stage cross-review + secret scrubber</text>
-    <text x="20" y="122" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748B">Official Gemini API/CLI default · Optional Web UI</text>
+    <text x="20" y="122" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" fill="#64748B">Official Gemini API/CLI · Optional Web UI</text>
   </g>
 
   <!-- Card 5: integrity-platform -->
@@ -86,7 +86,7 @@
     <text x="20" y="56" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">Multi-plane execution firewall &amp; witness core.</text>
     <text x="20" y="80" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0F172A">• integrityd local daemon (Win / Linux)</text>
     <text x="20" y="100" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0F172A">• Cloudflare Durable Object SQLite</text>
-    <text x="20" y="122" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748B">• Ed25519 JWKS offline-verifiable audit trail</text>
+    <text x="20" y="122" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" fill="#64748B">• Ed25519 JWKS offline audit trail</text>
   </g>
 
   <!-- Column 3: Global Cloud Control Plane -->
