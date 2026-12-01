@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="248" height="22" viewBox="0 0 248 22" role="img" aria-label="cli tools: Python stdlib · 0 deps">
+  <title>cli tools: Python stdlib · 0 deps</title>
+  <desc>Badge displaying cli tools Python stdlib · 0 deps</desc>
+  <clipPath id="r"><rect width="248" height="22" rx="5" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="79" height="22" fill="#1E293B"/>
+    <rect x="79" width="169" height="22" fill="#D97706"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600">
+    <text x="39.5" y="14.8">cli tools</text>
+    <text x="163.5" y="14.8">Python stdlib · 0 deps</text>
+  </g>
+</svg>

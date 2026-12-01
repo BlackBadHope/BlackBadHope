@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="262" height="22" viewBox="0 0 262 22" role="img" aria-label="control plane: integrityharness.dev">
+  <title>control plane: integrityharness.dev</title>
+  <desc>Badge displaying control plane integrityharness.dev</desc>
+  <clipPath id="r"><rect width="262" height="22" rx="5" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="106" height="22" fill="#1E293B"/>
+    <rect x="106" width="156" height="22" fill="#2563EB"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600">
+    <text x="53.0" y="14.8">control plane</text>
+    <text x="184.0" y="14.8">integrityharness.dev</text>
+  </g>
+</svg>

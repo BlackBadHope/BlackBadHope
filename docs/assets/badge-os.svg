@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="255" height="22" viewBox="0 0 255 22" role="img" aria-label="platforms: Windows · Linux · macOS">
+  <title>platforms: Windows · Linux · macOS</title>
+  <desc>Badge displaying platforms Windows · Linux · macOS</desc>
+  <clipPath id="r"><rect width="255" height="22" rx="5" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="79" height="22" fill="#1E293B"/>
+    <rect x="79" width="176" height="22" fill="#7C3AED"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600">
+    <text x="39.5" y="14.8">platforms</text>
+    <text x="167.0" y="14.8">Windows · Linux · macOS</text>
+  </g>
+</svg>
