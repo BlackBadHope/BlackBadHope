@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/hero.jpg" alt="BlackBadHope · Integrity Harness" width="100%">
+  <img src="docs/assets/hero.png" alt="BlackBadHope · Integrity Harness" width="100%">
 </p>
 
 <h1 align="center">BlackBadHope · Integrity Harness</h1>
