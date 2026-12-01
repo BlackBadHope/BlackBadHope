@@ -1,9 +1,9 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
-    <img src="docs/assets/banner-light.svg" alt="BlackBadHope · Integrity Harness — Founder Command Hub" width="100%">
-  </picture>
+  <img src="docs/assets/hero.jpg" alt="BlackBadHope · Integrity Harness" width="100%">
 </p>
+
+<h1 align="center">BlackBadHope · Integrity Harness</h1>
+<p align="center"><b>Mechanical OS-level safety, token forensics, cryptographic evidence gates &amp; cross-host governance for AI coding agents.</b></p>
 
 <p align="center">
   <a href="https://integrityharness.dev"><img src="docs/assets/badge-site.svg" alt="Control Plane: integrityharness.dev"></a>
