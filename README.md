@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="docs/assets/hero.png" alt="BlackBadHope · Integrity Harness" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-light.svg">
+    <img src="docs/assets/hero-light.svg" alt="BlackBadHope · Integrity Harness" width="100%">
+  </picture>
 </p>
 
 <h1 align="center">BlackBadHope · Integrity Harness</h1>
@@ -7,7 +11,7 @@
 
 <p align="center">
   <a href="https://integrityharness.dev"><img src="docs/assets/badge-site.svg" alt="Control Plane: integrityharness.dev"></a>
-  <img src="docs/assets/badge-repos.svg" alt="Open-Source: 6 public repos">
+  <img src="docs/assets/badge-repos.svg" alt="Open-Source: 7 public repos">
   <img src="docs/assets/badge-os.svg" alt="Platforms: Windows · Linux · macOS">
   <img src="docs/assets/badge-deps.svg" alt="CLI Tools: Python stdlib · 0 deps">
   <img src="docs/assets/badge-license.svg" alt="License: MIT">
@@ -34,7 +38,8 @@ Prompt-only guardrails fail in long autonomous sessions. Real safety belongs at 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/ecosystem-dark.svg">
-    <img src="docs/assets/ecosystem-light.svg" alt="Integrity Harness 6-Repository Ecosystem Architecture Map" width="100%">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/ecosystem-light.svg">
+    <img src="docs/assets/ecosystem-light.svg" alt="Integrity Harness 7-Repository Ecosystem Architecture Map" width="100%">
   </picture>
 </p>
 
@@ -47,6 +52,7 @@ Prompt-only guardrails fail in long autonomous sessions. Real safety belongs at 
 | **[agent-killswitch](https://github.com/BlackBadHope/agent-killswitch)** | OS process-tree emergency stop that AI agents can trigger (`panic`), but cannot reverse (`resume` walks Win32 / `/proc` / `ps` and refuses LLM ancestors with `exit 3`). Native 5-IDE hooks (`install-hooks --all`) + firewall cutoff. | MIT · Python 3.10+ stdlib · `v0.3.1` · 66 tests · PyPI: `integrity-killswitch` |
 | **[agent-token-forensics](https://github.com/BlackBadHope/agent-token-forensics)** | Strictly read-only JSONL analyzer that pinpoints exact prompt-cache bust turns, compaction inflection points, and identical tool retry loops burning 30–55% quota. | MIT · Python 3.10+ stdlib · `v0.1.1` · 39 tests · PyPI: `agent-token-forensics` |
 | **[evidence-gate](https://github.com/BlackBadHope/evidence-gate)** | SHA-256 digest-bound test & monitor verification gates + anti-loop rate-limit FSM so coding agents stop re-running identical suites on unchanged trees. | MIT · Python 3.10+ stdlib · `v0.1.1` · 35 tests (36 incl. POSIX) · PyPI: `integrity-evidence-gate` |
+| **[integrity-web-gate](https://github.com/BlackBadHope/integrity-web-gate)** | Safe 3-tier web driver & execution firewall MCP for AI agents, DevOps workflows, and legacy web UIs. | MIT · Python · MCP |
 | **[integrity-platform](https://github.com/BlackBadHope/integrity-platform)** | Platform 2.0 core: Go daemon (`integrityd`) + Cloudflare Durable Object SQLite Control Plane + Ed25519 JWKS Witness audit trails + zero-vendor-backdoor killswitch. | Go 1.23+ · Cloudflare Workers DO · Ed25519 JWKS |
 | **[neon-studio](https://github.com/BlackBadHope/neon-studio)** | Fail-closed local Gemini coding harness with atomic CAS patches, secret scrubber, GO-gate enforcement, and 3-stage cross-review. | MIT · `v0.3.0` · Local Gemini API / CLI + optional Web UI |
 | **[integrity-landing](https://github.com/BlackBadHope/integrity-landing)** | Global Cloudflare Pages UI (`integrityharness.dev`), Edge Control Plane API (Fleet PANIC, Cloud Witness, Creem licensing) & Platform 2.0 Strangler Proxy. | Cloudflare Pages + Functions · `v1.3.0` · 38 tests (30 JS + 8 Py) |

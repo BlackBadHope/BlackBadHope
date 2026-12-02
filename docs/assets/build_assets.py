@@ -1,349 +1,333 @@
 #!/usr/bin/env python3
-"""Deterministic SVG asset generator for BlackBadHope/BlackBadHope profile portal.
+"""Deterministic stdlib SVG asset generator for BlackBadHope GitHub Profile.
 
-Stdlib-only Python 3.10+. Generates Dark/Light Hero Banners, 6-Repo Ecosystem
-Architecture Maps, and self-hosted badges matching the Integrity Harness Design System.
+Follows the Integrity Technical Monograph design system:
+- Exact GitHub-native surfaces (#0d1117 Dark / #ffffff Light)
+- Single signature accent: Cobalt Steel (#58a6ff Dark / #0969da Light)
+- Concentric border radii (16 -> 12 -> 6)
+- Zero eyebrows, zero one-sided accent bars, zero macOS dots, zero external fonts
 """
 
 from __future__ import annotations
 
-import xml.etree.ElementTree as ET
+from html import escape
 from pathlib import Path
-from xml.sax.saxutils import escape
 
 OUT_DIR = Path(__file__).resolve().parent
 
-SANS = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
-MONO = "ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace"
+SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
 THEMES = {
     "dark": {
-        "bg0": "#090D13",
-        "bg1": "#0D1726",
-        "bg2": "#0D1B2A",
-        "surface": "#10141C",
-        "surface2": "#131822",
-        "dot": "#1E293B",
-        "dot_op": "0.65",
-        "frame": "#263042",
-        "border": "#222A38",
-        "border2": "#323E52",
-        "text": "#E6EDF5",
-        "text_strong": "#F8FAFC",
-        "muted": "#8B97A8",
-        "dim": "#5C6778",
-        "pill_bg": "#111A28",
-        "pill_stroke": "#263448",
-        "accent": "#58A6FF",
-        "accent2": "#2DD4A8",
-        "amber": "#F0B429",
-        "violet": "#A78BFA",
-        "crimson": "#EF4444",
-        "glow_op": "0.24",
-        "orbit": "#334155",
-        "tag_bg": "#0F1E33",
-        "tag_stroke": "#58A6FF",
-        "tag_text": "#93C5FD",
+        "bg_canvas": "#0d1117",
+        "bg_surface": "#161b22",
+        "bg_elevated": "#1c2128",
+        "bg_inset": "#0d1117",
+        "border": "#30363d",
+        "border_strong": "#484f58",
+        "text_primary": "#f0f6fc",
+        "text_secondary": "#9198a1",
+        "text_muted": "#6e7681",
+        "grid_dot": "#21262d",
+        "grid_opacity": "0.45",
+        "accent": "#58a6ff",
+        "accent_fill": "rgba(88,166,255,0.12)",
+        "accent_border": "rgba(88,166,255,0.38)",
+        "pass_text": "#3fb950",
+        "pass_fill": "rgba(63,185,80,0.12)",
+        "pass_border": "rgba(63,185,80,0.35)",
     },
     "light": {
-        "bg0": "#FFFFFF",
-        "bg1": "#F6F9FC",
-        "bg2": "#EBF4FF",
-        "surface": "#FFFFFF",
-        "surface2": "#F8FAFC",
-        "dot": "#CBD5E1",
-        "dot_op": "0.55",
-        "frame": "#D0D7DE",
-        "border": "#CBD5E1",
-        "border2": "#94A3B8",
-        "text": "#0F172A",
-        "text_strong": "#020617",
-        "muted": "#475569",
-        "dim": "#64748B",
-        "pill_bg": "#FFFFFF",
-        "pill_stroke": "#CBD5E1",
-        "accent": "#2563EB",
-        "accent2": "#0D9488",
-        "amber": "#D97706",
-        "violet": "#7C3AED",
-        "crimson": "#DC2626",
-        "glow_op": "0.14",
-        "orbit": "#94A3B8",
-        "tag_bg": "#DBEAFE",
-        "tag_stroke": "#2563EB",
-        "tag_text": "#1D4ED8",
+        "bg_canvas": "#ffffff",
+        "bg_surface": "#f6f8fa",
+        "bg_elevated": "#ffffff",
+        "bg_inset": "#f6f8fa",
+        "border": "#d0d7de",
+        "border_strong": "#afb8c1",
+        "text_primary": "#1f2328",
+        "text_secondary": "#59636e",
+        "text_muted": "#6e7781",
+        "grid_dot": "#e6ebf1",
+        "grid_opacity": "0.65",
+        "accent": "#0969da",
+        "accent_fill": "#ddf4ff",
+        "accent_border": "#80ccff",
+        "pass_text": "#1a7f37",
+        "pass_fill": "#dafbe1",
+        "pass_border": "#82e596",
     },
 }
 
 
-def four_arc_crest(cx: int, cy: int, theme: str) -> str:
-    """Full 4-Arc Ecosystem Command Hub Crest."""
-    t = THEMES[theme]
-    arc_tr = f"M {cx + 11} {cy - 67} A 68 68 0 0 1 {cx + 67} {cy - 11}"
-    arc_br = f"M {cx + 67} {cy + 11} A 68 68 0 0 1 {cx + 11} {cy + 67}"
-    arc_bl = f"M {cx - 11} {cy + 67} A 68 68 0 0 1 {cx - 67} {cy + 11}"
-    arc_tl = f"M {cx - 67} {cy - 11} A 68 68 0 0 1 {cx - 11} {cy - 67}"
-
-    return f"""
-  <g id="integrity-crest">
-    <circle cx="{cx}" cy="{cy}" r="112" fill="url(#crestGlow)" opacity="{t['glow_op']}" />
-    <circle cx="{cx}" cy="{cy}" r="80" fill="none" stroke="{t['orbit']}" stroke-width="1.4" stroke-dasharray="3 5" opacity="0.85" />
-    <circle cx="{cx}" cy="{cy}" r="52" fill="{t['surface2']}" stroke="{t['border2']}" stroke-width="1.2" />
-
-    <!-- 4 Balanced Signature Quarter-Arcs -->
-    <path d="{arc_tr}" fill="none" stroke="#58A6FF" stroke-width="12.5" stroke-linecap="round" />
-    <path d="{arc_br}" fill="none" stroke="#F0B429" stroke-width="12.5" stroke-linecap="round" />
-    <path d="{arc_bl}" fill="none" stroke="#A78BFA" stroke-width="12.5" stroke-linecap="round" />
-    <path d="{arc_tl}" fill="none" stroke="#2DD4A8" stroke-width="12.5" stroke-linecap="round" />
-
-    <!-- Centerpiece: 4-Quadrant Ecosystem Command Hub -->
-    <rect x="{cx - 25}" y="{cy - 25}" width="21" height="21" rx="5" fill="{t['surface']}" stroke="#2DD4A8" stroke-width="2.2" />
-    <rect x="{cx + 4}" y="{cy - 25}" width="21" height="21" rx="5" fill="{t['surface']}" stroke="#58A6FF" stroke-width="2.2" />
-    <rect x="{cx - 25}" y="{cy + 4}" width="21" height="21" rx="5" fill="{t['surface']}" stroke="#A78BFA" stroke-width="2.2" />
-    <rect x="{cx + 4}" y="{cy + 4}" width="21" height="21" rx="5" fill="{t['surface']}" stroke="#F0B429" stroke-width="2.2" />
-
-    <!-- Central Core Lock Node -->
-    <circle cx="{cx}" cy="{cy}" r="9" fill="{t['accent']}" stroke="{t['surface']}" stroke-width="2.4" />
-    <circle cx="{cx}" cy="{cy}" r="3" fill="{t['surface']}" />
-  </g>"""
+def shield_mark(x: int, y: int, t: dict[str, str], size: int = 40) -> str:
+    """Clean 1.5px-stroke geometric shield/hexagonal lattice brand mark."""
+    cx = x + size / 2
+    cy = y + size / 2
+    return (
+        f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="10" '
+        f'fill="{t["accent_fill"]}" stroke="{t["accent_border"]}" stroke-width="1"/>'
+        f'<path d="M {cx:.1f} {y + 8:.1f} L {x + size - 9:.1f} {y + 13:.1f} '
+        f'V {y + 22:.1f} C {x + size - 9:.1f} {y + 28.5:.1f} {cx:.1f} {y + 32.5:.1f} {cx:.1f} {y + 32.5:.1f} '
+        f'C {cx:.1f} {y + 32.5:.1f} {x + 9:.1f} {y + 28.5:.1f} {x + 9:.1f} {y + 22:.1f} '
+        f'V {y + 13:.1f} Z" fill="none" stroke="{t["accent"]}" stroke-width="1.6" stroke-linejoin="round"/>'
+        f'<path d="M {cx - 5:.1f} {cy + 0.5:.1f} L {cx - 1.5:.1f} {cy + 4:.1f} L {cx + 5.5:.1f} {cy - 3.5:.1f}" '
+        f'fill="none" stroke="{t["accent"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
 
 
-def build_banner(theme: str) -> str:
-    t = THEMES[theme]
-    pills = [
-        ("6 Public Repositories", t["accent"]),
-        ("Windows (pwsh 7) + Linux + macOS", t["accent2"]),
-        ("Python Stdlib (0 deps) + Go 1.23+", t["amber"]),
-        ("integrityharness.dev", t["violet"]),
+def pill(
+    x: int,
+    y: int,
+    text: str,
+    t: dict[str, str],
+    *,
+    variant: str = "neutral",
+    width: int | None = None,
+    height: int = 24,
+    font_size: float = 11.5,
+) -> tuple[str, int]:
+    w = width if width is not None else max(54, int(len(text) * (font_size * 0.62) + 20))
+    if variant == "accent":
+        fill, stroke, fg = t["accent_fill"], t["accent_border"], t["accent"]
+    elif variant == "pass":
+        fill, stroke, fg = t["pass_fill"], t["pass_border"], t["pass_text"]
+    else:
+        fill, stroke, fg = t["bg_inset"], t["border"], t["text_secondary"]
+    svg = (
+        f'<rect x="{x}" y="{y}" width="{w}" height="{height}" rx="6" '
+        f'fill="{fill}" stroke="{stroke}" stroke-width="1"/>'
+        f'<text x="{x + w / 2:.1f}" y="{y + height / 2 + font_size * 0.35:.1f}" '
+        f'text-anchor="middle" font-family="{MONO}" font-size="{font_size}" '
+        f'font-weight="600" fill="{fg}">{escape(text)}</text>'
+    )
+    return svg, w
+
+
+def build_hero(theme_name: str) -> str:
+    t = THEMES[theme_name]
+    repos = [
+        ("agent-killswitch", "OS process-tree emergency stop & firewall cutoff", "Python · v0.3.1"),
+        ("agent-token-forensics", "Read-only JSONL cache-cliff & loop analyzer", "Python · v0.1.1"),
+        ("evidence-gate", "SHA-256 digest-bound verification & anti-loop FSM", "Python · v0.1.1"),
+        ("integrity-web-gate", "Safe 3-tier web driver & execution firewall MCP", "Python · MCP"),
+        ("integrity-platform", "Go <2ms integrityd + DO SQLite + Ed25519 JWKS", "Go + CF DO"),
+        ("neon-studio", "Fail-closed local Gemini harness & CAS patches", "MIT · v0.3.0"),
+        ("integrity-landing", "Global Pages UI & Edge Control Plane API", "CF Pages · v1.3"),
     ]
 
-    pill_svg = []
-    px = 290
-    py = 258
-    for label, dot_color in pills:
-        w = int(len(label) * 7.4) + 34
-        pill_svg.append(
-            f'  <g transform="translate({px},{py})">'
-            f'<rect width="{w}" height="32" rx="16" fill="{t["pill_bg"]}" stroke="{t["pill_stroke"]}" stroke-width="1.1" />'
-            f'<circle cx="15" cy="16" r="4.2" fill="{dot_color}" />'
-            f'<text x="27" y="20.5" font-family="{MONO}" font-size="12" font-weight="600" fill="{t["text"]}">{escape(label)}</text>'
-            f"</g>"
+    p1, w1 = pill(44, 214, "7 open-source repos", t, variant="accent", width=158)
+    p2, w2 = pill(44 + w1 + 10, 214, "Windows · Linux · macOS", t, width=188)
+    p3, _ = pill(44 + w1 + 10 + w2 + 10, 214, "MIT", t, width=48)
+
+    rows_svg: list[str] = []
+    start_y = 86
+    row_h = 38
+    for idx, (name, desc, tag) in enumerate(repos):
+        ry = start_y + idx * row_h
+        if idx > 0:
+            rows_svg.append(
+                f'<line x1="564" y1="{ry}" x2="1096" y2="{ry}" '
+                f'stroke="{t["border"]}" stroke-width="1" opacity="0.65"/>'
+            )
+        tag_svg, _ = pill(984, ry + 7, tag, t, width=112, height=24, font_size=11.0)
+        rows_svg.append(
+            f'<text x="564" y="{ry + 17}" font-family="{MONO}" font-size="12.5" '
+            f'font-weight="600" fill="{t["text_primary"]}">{escape(name)}</text>'
+            f'<text x="564" y="{ry + 33}" font-family="{SANS}" font-size="11.5" '
+            f'fill="{t["text_secondary"]}">{escape(desc)}</text>'
+            f'{tag_svg}'
         )
-        px += w + 12
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-labelledby="title desc">
-  <title id="title">BlackBadHope · Integrity Harness — Founder Command Hub</title>
-  <desc id="desc">GitHub profile banner for BlackBadHope, creator of the Integrity Harness ecosystem for mechanical OS-level AI coding agent safety, token forensics, and cross-host governance.</desc>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 400" role="img" aria-label="BlackBadHope Integrity Harness — 7 Open-Source Repositories">
   <defs>
-    <linearGradient id="hero" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{t['bg0']}" />
-      <stop offset="55%" stop-color="{t['bg1']}" />
-      <stop offset="100%" stop-color="{t['bg2']}" />
-    </linearGradient>
-    <radialGradient id="crestGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#58A6FF" stop-opacity="0.95" />
-      <stop offset="100%" stop-color="#58A6FF" stop-opacity="0" />
-    </radialGradient>
-    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.05" fill="{t['dot']}" opacity="{t['dot_op']}" />
+    <pattern id="grid-{theme_name}" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="{t["grid_dot"]}" opacity="{t["grid_opacity"]}"/>
     </pattern>
   </defs>
 
-  <rect x="1" y="1" width="1278" height="338" rx="18" fill="url(#hero)" stroke="{t['frame']}" stroke-width="1.2" />
-  <rect x="2" y="2" width="1276" height="336" rx="17" fill="url(#dots)" />
+  <rect width="1160" height="400" fill="{t["bg_canvas"]}"/>
+  <rect x="16" y="16" width="1128" height="368" rx="16" fill="{t["bg_surface"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <rect x="17" y="17" width="1126" height="366" rx="15" fill="url(#grid-{theme_name})"/>
 
-{four_arc_crest(146, 170, theme)}
+  <!-- Left Editorial Column -->
+  {shield_mark(44, 48, t, 42)}
+  <text x="102" y="66" font-family="{SANS}" font-size="24" font-weight="700" letter-spacing="-0.02em" fill="{t["text_primary"]}">BlackBadHope</text>
+  <text x="102" y="88" font-family="{SANS}" font-size="15" font-weight="600" fill="{t["accent"]}">Integrity Harness</text>
 
-  <!-- Eyebrow Pill -->
-  <g transform="translate(290, 56)">
-    <rect width="346" height="28" rx="14" fill="{t['tag_bg']}" stroke="{t['tag_stroke']}" stroke-width="1.1" />
-    <text x="16" y="18.5" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="{t['tag_text']}">INTEGRITY HARNESS · FOUNDER COMMAND HUB</text>
-  </g>
+  <text x="44" y="132" font-family="{SANS}" font-size="14" fill="{t["text_secondary"]}">Mechanical OS-level safety, token forensics, and</text>
+  <text x="44" y="154" font-family="{SANS}" font-size="14" fill="{t["text_secondary"]}">cryptographic evidence gates for AI coding agents.</text>
+  <text x="44" y="182" font-family="{SANS}" font-size="13" fill="{t["text_muted"]}">Claude Code · Codex CLI · Cursor · Gemini CLI · Antigravity</text>
 
-  <!-- Title + Ecosystem Pill -->
-  <text x="290" y="142" font-family="{SANS}" font-size="48" font-weight="800" letter-spacing="-0.8" fill="{t['text_strong']}">BlackBadHope</text>
-  <g transform="translate(652, 108)">
-    <rect width="176" height="30" rx="8" fill="{t['pill_bg']}" stroke="{t['accent2']}" stroke-width="1.3" />
-    <text x="88" y="20" text-anchor="middle" font-family="{MONO}" font-size="13" font-weight="700" fill="{t['accent2']}">Integrity Harness</text>
-  </g>
+  {p1}
+  {p2}
+  {p3}
 
-  <!-- Tagline -->
-  <text x="290" y="186" font-family="{SANS}" font-size="19" font-weight="500" fill="{t['muted']}">Mechanical OS-level safety, token forensics, cryptographic evidence gates &amp; cross-host</text>
-  <text x="290" y="214" font-family="{SANS}" font-size="19" font-weight="500" fill="{t['muted']}">governance for autonomous AI coding agents (<tspan font-family="{MONO}" font-size="16" fill="{t['text']}">Claude · Codex · Cursor · Gemini · Antigravity</tspan>).</text>
+  <!-- Install Command Box -->
+  <rect x="44" y="264" width="472" height="92" rx="12" fill="{t["bg_inset"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <text x="62" y="290" font-family="{MONO}" font-size="11.5" fill="{t["text_muted"]}"># Install zero-dependency MIT Python guardrails</text>
+  <text x="62" y="314" font-family="{MONO}" font-size="12.5" font-weight="600" fill="{t["accent"]}">$</text>
+  <text x="76" y="314" font-family="{MONO}" font-size="12.5" fill="{t["text_primary"]}">pip install integrity-killswitch \\</text>
+  <text x="76" y="336" font-family="{MONO}" font-size="12.5" fill="{t["text_primary"]}">agent-token-forensics integrity-evidence-gate</text>
 
-  <!-- Telemetry Stat Pills -->
-{chr(10).join(pill_svg)}
+  <!-- Right 7-Repo Index Card -->
+  <rect x="544" y="40" width="572" height="320" rx="12" fill="{t["bg_elevated"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <line x1="544" y1="80" x2="1116" y2="80" stroke="{t["border"]}" stroke-width="1"/>
+  <text x="564" y="64" font-family="{MONO}" font-size="12" font-weight="600" fill="{t["text_secondary"]}">integrity-harness / 7 public repositories</text>
+  <text x="1096" y="64" text-anchor="end" font-family="{MONO}" font-size="12" font-weight="600" fill="{t["accent"]}">integrityharness.dev</text>
+
+  {''.join(rows_svg)}
 </svg>
-"""
+'''
 
 
-def build_ecosystem(theme: str) -> str:
-    t = THEMES[theme]
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-labelledby="title desc">
-  <title id="title">Integrity Harness 6-Repository Ecosystem Architecture</title>
-  <desc id="desc">Visual map showing how agent-killswitch, agent-token-forensics, evidence-gate, neon-studio, integrity-platform, and integrity-landing connect from local AI coding agents to the global Cloudflare edge control plane.</desc>
+def build_ecosystem(theme_name: str) -> str:
+    t = THEMES[theme_name]
+
+    tier1 = [
+        ("agent-killswitch", "OS process-tree emergency stop", "Blocks LLM resume (exit 3)", "Python stdlib · 66 tests"),
+        ("agent-token-forensics", "Read-only JSONL cost forensics", "Finds cache cliffs & retry loops", "Python stdlib · 39 tests"),
+        ("evidence-gate", "SHA-256 digest-bound test gates", "Halts re-runs on unchanged trees", "Python stdlib · 35 tests"),
+        ("integrity-web-gate", "Safe 3-tier web driver MCP", "Execution firewall for web UIs", "Python · MIT · MCP"),
+    ]
+
+    t1_cards: list[str] = []
+    for idx, (title, l1, l2, tag) in enumerate(tier1):
+        cx = 44 + idx * (256 + 16)
+        tag_svg, _ = pill(cx + 16, 210, tag, t, width=224, height=24, font_size=11.5)
+        t1_cards.append(
+            f'<rect x="{cx}" y="114" width="256" height="136" rx="12" fill="{t["bg_elevated"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<text x="{cx + 16}" y="142" font-family="{MONO}" font-size="13.5" font-weight="700" fill="{t["text_primary"]}">{escape(title)}</text>'
+            f'<text x="{cx + 16}" y="168" font-family="{SANS}" font-size="12.5" fill="{t["text_secondary"]}">{escape(l1)}</text>'
+            f'<text x="{cx + 16}" y="188" font-family="{SANS}" font-size="12.5" fill="{t["text_secondary"]}">{escape(l2)}</text>'
+            f'{tag_svg}'
+        )
+
+    p_core, _ = pill(422, 302, "Platform 2.0 Core", t, variant="accent", width=134, height=24, font_size=11.5)
+    p_core_meta, _ = pill(60, 384, "Go 1.23 + Node 24 · 34 tests · Ed25519 JWKS · 0 runtime deps", t, width=496, height=24, font_size=11.5)
+
+    p_neon, _ = pill(984, 302, "Local Harness", t, width=116, height=24, font_size=11.5)
+    p_neon_meta, _ = pill(604, 384, "MIT · v0.3.0 · Local Gemini API / CLI + optional Web UI", t, width=496, height=24, font_size=11.5)
+
+    p_edge, _ = pill(228, 466, "integrityharness.dev", t, variant="accent", width=164, height=24, font_size=11.5)
+    p_edge_meta, _ = pill(816, 480, "CF Pages + Functions · v1.3.0 · 38 tests", t, width=284, height=24, font_size=11.5)
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 556" role="img" aria-label="Integrity Harness 7-Repository Ecosystem Architecture Map">
   <defs>
-    <linearGradient id="ecoBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{t['bg0']}" />
-      <stop offset="55%" stop-color="{t['bg1']}" />
-      <stop offset="100%" stop-color="{t['bg2']}" />
-    </linearGradient>
-    <pattern id="ecoDots" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.05" fill="{t['dot']}" opacity="{t['dot_op']}" />
+    <pattern id="eco-grid-{theme_name}" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="{t["grid_dot"]}" opacity="{t["grid_opacity"]}"/>
     </pattern>
-    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="{t['accent']}" />
-    </marker>
-    <marker id="arrowMint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="{t['accent2']}" />
-    </marker>
-    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="{t['violet']}" />
+    <marker id="arrow-{theme_name}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="{t["accent"]}"/>
     </marker>
   </defs>
 
-  <rect x="1" y="1" width="1278" height="438" rx="18" fill="url(#ecoBg)" stroke="{t['frame']}" stroke-width="1.2" />
-  <rect x="2" y="2" width="1276" height="436" rx="17" fill="url(#ecoDots)" />
+  <rect width="1160" height="556" fill="{t["bg_canvas"]}"/>
+  <rect x="16" y="16" width="1128" height="524" rx="16" fill="{t["bg_surface"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <rect x="17" y="17" width="1126" height="522" rx="15" fill="url(#eco-grid-{theme_name})"/>
 
   <!-- Header -->
-  <text x="36" y="42" font-family="{MONO}" font-size="12" font-weight="700" letter-spacing="1.4" fill="{t['accent']}">INTEGRITY HARNESS · 6-REPO ECOSYSTEM MAP</text>
-  <text x="1244" y="42" text-anchor="end" font-family="{MONO}" font-size="11.5" fill="{t['dim']}">Local OS Enforcement → Execution Firewall → Global Edge Witness</text>
-  <line x1="36" y1="56" x2="1244" y2="56" stroke="{t['border']}" stroke-width="1" />
+  <text x="44" y="54" font-family="{SANS}" font-size="22" font-weight="700" letter-spacing="-0.02em" fill="{t["text_primary"]}">Integrity Harness Ecosystem (7 Open-Source Repositories)</text>
+  <text x="44" y="76" font-family="{SANS}" font-size="13.5" fill="{t["text_secondary"]}">Three defense tiers spanning local OS &amp; web guardrails, harness &amp; execution firewall core, and global edge control plane.</text>
 
-  <!-- Column 1: Local OS Guardrails (3 Python stdlib MIT repos) -->
-  <text x="36" y="82" font-family="{MONO}" font-size="11" font-weight="700" letter-spacing="1.1" fill="{t['muted']}">1. LOCAL GUARDRAILS (PYTHON · 0 DEPS)</text>
+  <!-- Tier 1 Label & Cards -->
+  <text x="44" y="102" font-family="{MONO}" font-size="12" font-weight="600" fill="{t["accent"]}">Tier 1 · Local Guardrails &amp; Web Gate</text>
+  {''.join(t1_cards)}
 
-  <!-- Card 1: agent-killswitch -->
-  <g transform="translate(36, 94)">
-    <rect width="380" height="94" rx="12" fill="{t['surface']}" stroke="{t['crimson']}" stroke-width="1.4" />
-    <circle cx="20" cy="26" r="5" fill="{t['crimson']}" />
-    <text x="34" y="30" font-family="{MONO}" font-size="14" font-weight="700" fill="{t['text_strong']}">agent-killswitch</text>
-    <text x="362" y="30" text-anchor="end" font-family="{MONO}" font-size="11.5" fill="{t['crimson']}">v0.3.1 · 66 tests</text>
-    <text x="20" y="54" font-family="{SANS}" font-size="12.5" fill="{t['muted']}">OS process-tree PANIC, 5-IDE hooks &amp; firewall cutoff.</text>
-    <text x="20" y="76" font-family="{MONO}" font-size="10.8" fill="{t['dim']}">PyPI: integrity-killswitch · exit 3 on agent</text>
-  </g>
+  <!-- Connectors Tier 1 -> Tier 2 -->
+  <line x1="172" y1="250" x2="172" y2="268" stroke="{t["border_strong"]}" stroke-width="1.2"/>
+  <line x1="444" y1="250" x2="444" y2="268" stroke="{t["border_strong"]}" stroke-width="1.2"/>
+  <line x1="716" y1="250" x2="716" y2="268" stroke="{t["border_strong"]}" stroke-width="1.2"/>
+  <line x1="988" y1="250" x2="988" y2="268" stroke="{t["border_strong"]}" stroke-width="1.2"/>
+  <line x1="172" y1="268" x2="988" y2="268" stroke="{t["border_strong"]}" stroke-width="1.2"/>
+  <line x1="308" y1="268" x2="308" y2="288" stroke="{t["accent"]}" stroke-width="1.5" marker-end="url(#arrow-{theme_name})"/>
+  <line x1="852" y1="268" x2="852" y2="288" stroke="{t["accent"]}" stroke-width="1.5" marker-end="url(#arrow-{theme_name})"/>
 
-  <!-- Card 2: agent-token-forensics -->
-  <g transform="translate(36, 202)">
-    <rect width="380" height="94" rx="12" fill="{t['surface']}" stroke="{t['accent2']}" stroke-width="1.4" />
-    <circle cx="20" cy="26" r="5" fill="{t['accent2']}" />
-    <text x="34" y="30" font-family="{MONO}" font-size="14" font-weight="700" fill="{t['text_strong']}">agent-token-forensics</text>
-    <text x="362" y="30" text-anchor="end" font-family="{MONO}" font-size="11.5" fill="{t['accent2']}">v0.1.1 · 39 tests</text>
-    <text x="20" y="54" font-family="{SANS}" font-size="12.5" fill="{t['muted']}">Offline JSONL cache-bust cliffs, compaction &amp; retry loops.</text>
-    <text x="20" y="76" font-family="{MONO}" font-size="10.8" fill="{t['dim']}">PyPI: agent-token-forensics · 0 network calls</text>
-  </g>
+  <!-- Tier 2 Cards -->
+  <text x="44" y="284" font-family="{MONO}" font-size="12" font-weight="600" fill="{t["accent"]}">Tier 2 · Harness &amp; Platform Core</text>
 
-  <!-- Card 3: evidence-gate -->
-  <g transform="translate(36, 310)">
-    <rect width="380" height="94" rx="12" fill="{t['surface']}" stroke="{t['amber']}" stroke-width="1.4" />
-    <circle cx="20" cy="26" r="5" fill="{t['amber']}" />
-    <text x="34" y="30" font-family="{MONO}" font-size="14" font-weight="700" fill="{t['text_strong']}">evidence-gate</text>
-    <text x="362" y="30" text-anchor="end" font-family="{MONO}" font-size="11.5" fill="{t['amber']}">v0.1.1 · 35/36 tests</text>
-    <text x="20" y="54" font-family="{SANS}" font-size="12.5" fill="{t['muted']}">SHA-256 digest-bound test ledger &amp; anti-loop FSM.</text>
-    <text x="20" y="76" font-family="{MONO}" font-size="10.8" fill="{t['dim']}">PyPI: integrity-evidence-gate · SHA-256 cache</text>
-  </g>
+  <rect x="44" y="292" width="528" height="128" rx="12" fill="{t["bg_elevated"]}" stroke="{t["accent_border"]}" stroke-width="1"/>
+  <text x="60" y="320" font-family="{MONO}" font-size="14.5" font-weight="700" fill="{t["text_primary"]}">integrity-platform</text>
+  {p_core}
+  <text x="60" y="346" font-family="{SANS}" font-size="12.5" fill="{t["text_secondary"]}">Sub-2ms local Go execution firewall (integrityd), single-use Ed25519 JIT</text>
+  <text x="60" y="366" font-family="{SANS}" font-size="12.5" fill="{t["text_secondary"]}">GO-Tokens, Cloudflare TenantDO SQLite &amp; offline JWKS witness audit trails.</text>
+  {p_core_meta}
 
-  <!-- Column 2: Harness & Platform 2.0 -->
-  <text x="466" y="82" font-family="{MONO}" font-size="11" font-weight="700" letter-spacing="1.1" fill="{t['muted']}">2. FAIL-CLOSED HARNESS &amp; PLATFORM 2.0</text>
+  <rect x="588" y="292" width="528" height="128" rx="12" fill="{t["bg_elevated"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <text x="604" y="320" font-family="{MONO}" font-size="14.5" font-weight="700" fill="{t["text_primary"]}">neon-studio</text>
+  {p_neon}
+  <text x="604" y="346" font-family="{SANS}" font-size="12.5" fill="{t["text_secondary"]}">Fail-closed local Gemini coding harness with atomic CAS patches,</text>
+  <text x="604" y="366" font-family="{SANS}" font-size="12.5" fill="{t["text_secondary"]}">secret scrubber, scoped GO-gate enforcement &amp; 3-stage cross-review.</text>
+  {p_neon_meta}
 
-  <!-- Card 4: neon-studio -->
-  <g transform="translate(466, 94)">
-    <rect width="368" height="146" rx="12" fill="{t['surface2']}" stroke="{t['violet']}" stroke-width="1.5" />
-    <circle cx="20" cy="26" r="5" fill="{t['violet']}" />
-    <text x="34" y="30" font-family="{MONO}" font-size="14" font-weight="700" fill="{t['text_strong']}">neon-studio</text>
-    <text x="350" y="30" text-anchor="end" font-family="{MONO}" font-size="11.5" fill="{t['violet']}">v0.3.0 · MIT</text>
-    <text x="20" y="56" font-family="{SANS}" font-size="12.5" fill="{t['muted']}">Fail-closed local Gemini coding harness.</text>
-    <text x="20" y="80" font-family="{MONO}" font-size="11.5" fill="{t['text']}">• Atomic CAS patch engine &amp; GO-gate</text>
-    <text x="20" y="100" font-family="{MONO}" font-size="11.5" fill="{t['text']}">• 3-stage cross-review + secret scrubber</text>
-    <text x="20" y="122" font-family="{MONO}" font-size="10.8" fill="{t['dim']}">Official Gemini API/CLI · Optional Web UI</text>
-  </g>
+  <!-- Connectors Tier 2 -> Tier 3 -->
+  <line x1="308" y1="420" x2="308" y2="448" stroke="{t["accent"]}" stroke-width="1.5" marker-end="url(#arrow-{theme_name})"/>
+  <line x1="852" y1="420" x2="852" y2="448" stroke="{t["accent"]}" stroke-width="1.5" marker-end="url(#arrow-{theme_name})"/>
 
-  <!-- Card 5: integrity-platform -->
-  <g transform="translate(466, 258)">
-    <rect width="368" height="146" rx="12" fill="{t['surface2']}" stroke="{t['accent']}" stroke-width="1.5" />
-    <circle cx="20" cy="26" r="5" fill="{t['accent']}" />
-    <text x="34" y="30" font-family="{MONO}" font-size="14" font-weight="700" fill="{t['text_strong']}">integrity-platform</text>
-    <text x="350" y="30" text-anchor="end" font-family="{MONO}" font-size="11.5" fill="{t['accent']}">Platform 2.0 · Go 1.23+</text>
-    <text x="20" y="56" font-family="{SANS}" font-size="12.5" fill="{t['muted']}">Multi-plane execution firewall &amp; witness core.</text>
-    <text x="20" y="80" font-family="{MONO}" font-size="11.5" fill="{t['text']}">• integrityd local daemon (Win / Linux)</text>
-    <text x="20" y="100" font-family="{MONO}" font-size="11.5" fill="{t['text']}">• Cloudflare Durable Object SQLite</text>
-    <text x="20" y="122" font-family="{MONO}" font-size="10.8" fill="{t['dim']}">• Ed25519 JWKS offline audit trail</text>
-  </g>
-
-  <!-- Column 3: Global Cloud Control Plane -->
-  <text x="884" y="82" font-family="{MONO}" font-size="11" font-weight="700" letter-spacing="1.2" fill="{t['muted']}">3. GLOBAL EDGE CONTROL PLANE</text>
-
-  <!-- Card 6: integrity-landing -->
-  <g transform="translate(884, 94)">
-    <rect width="360" height="310" rx="12" fill="{t['surface']}" stroke="{t['accent2']}" stroke-width="1.5" />
-    <circle cx="20" cy="28" r="5.5" fill="{t['accent2']}" />
-    <text x="34" y="32" font-family="{MONO}" font-size="14.5" font-weight="700" fill="{t['text_strong']}">integrity-landing</text>
-    <text x="342" y="32" text-anchor="end" font-family="{MONO}" font-size="11.5" fill="{t['accent2']}">v1.3.0 · 38 tests</text>
-
-    <rect x="20" y="48" width="320" height="28" rx="7" fill="{t['tag_bg']}" stroke="{t['tag_stroke']}" stroke-width="1" />
-    <text x="180" y="66.5" text-anchor="middle" font-family="{MONO}" font-size="12" font-weight="700" fill="{t['tag_text']}">https://integrityharness.dev</text>
-
-    <text x="20" y="102" font-family="{SANS}" font-size="12.5" font-weight="600" fill="{t['text']}">Cloudflare Pages + Functions API:</text>
-    <text x="20" y="126" font-family="{MONO}" font-size="11.5" fill="{t['muted']}">• Fleet PANIC &amp; tighten-only killswitch</text>
-    <text x="20" y="148" font-family="{MONO}" font-size="11.5" fill="{t['muted']}">• SHA-256 hash-chained Cloud Witness</text>
-    <text x="20" y="170" font-family="{MONO}" font-size="11.5" fill="{t['muted']}">• Creem licensing + IHA/IHO key scoping</text>
-    <text x="20" y="192" font-family="{MONO}" font-size="11.5" fill="{t['muted']}">• Strangler v2 proxy &amp; JWKS discovery</text>
-
-    <line x1="20" y1="214" x2="340" y2="214" stroke="{t['border']}" stroke-width="1" />
-    <text x="20" y="238" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{t['amber']}">ZERO-TRUST BOUNDARY</text>
-    <text x="20" y="260" font-family="{SANS}" font-size="12" fill="{t['muted']}">Only SHA-256 digests &amp; compact metadata</text>
-    <text x="20" y="278" font-family="{SANS}" font-size="12" fill="{t['muted']}">(&lt;=16 KB) leave the host. Zero source code</text>
-    <text x="20" y="296" font-family="{SANS}" font-size="12" fill="{t['muted']}">or secrets ever touch the cloud plane.</text>
-  </g>
-
-  <!-- Arrows Connecting Columns -->
-  <line x1="416" y1="141" x2="462" y2="164" stroke="{t['violet']}" stroke-width="2" marker-end="url(#arrowViolet)" />
-  <line x1="416" y1="249" x2="462" y2="306" stroke="{t['accent']}" stroke-width="2" marker-end="url(#arrowBlue)" />
-  <line x1="416" y1="357" x2="462" y2="344" stroke="{t['accent']}" stroke-width="2" marker-end="url(#arrowBlue)" />
-  <line x1="834" y1="167" x2="880" y2="196" stroke="{t['accent2']}" stroke-width="2" marker-end="url(#arrowMint)" />
-  <line x1="834" y1="331" x2="880" y2="296" stroke="{t['accent2']}" stroke-width="2" marker-end="url(#arrowMint)" />
+  <!-- Tier 3 Card -->
+  <text x="44" y="444" font-family="{MONO}" font-size="12" font-weight="600" fill="{t["accent"]}">Tier 3 · Edge Control Plane</text>
+  <rect x="44" y="452" width="1072" height="72" rx="12" fill="{t["bg_elevated"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <text x="60" y="482" font-family="{MONO}" font-size="14.5" font-weight="700" fill="{t["text_primary"]}">integrity-landing</text>
+  {p_edge}
+  <text x="60" y="506" font-family="{SANS}" font-size="12.5" fill="{t["text_secondary"]}">Global Cloudflare Pages UI, Edge Control Plane API (Fleet PANIC, Cloud Witness, Creem licensing) &amp; Platform 2.0 Strangler Proxy.</text>
+  {p_edge_meta}
 </svg>
-"""
+'''
 
 
-def build_badge(label: str, value: str, color: str) -> str:
-    lw = int(len(label) * 6.8) + 18
-    vw = int(len(value) * 6.8) + 20
-    w = lw + vw
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="22" viewBox="0 0 {w} 22" role="img" aria-label="{escape(label)}: {escape(value)}">
-  <title>{escape(label)}: {escape(value)}</title>
-  <desc>Badge displaying {escape(label)} {escape(value)}</desc>
-  <clipPath id="r"><rect width="{w}" height="22" rx="5" fill="#fff"/></clipPath>
-  <g clip-path="url(#r)">
-    <rect width="{lw}" height="22" fill="#1E293B"/>
-    <rect x="{lw}" width="{vw}" height="22" fill="{color}"/>
-  </g>
-  <g fill="#FFFFFF" text-anchor="middle" font-family="{MONO}" font-size="11" font-weight="600">
-    <text x="{lw / 2:.1f}" y="14.8">{escape(label)}</text>
-    <text x="{lw + vw / 2:.1f}" y="14.8">{escape(value)}</text>
-  </g>
+def build_banner(theme_name: str) -> str:
+    t = THEMES[theme_name]
+    p_right, _ = pill(796, 78, "7 open-source repos · integrityharness.dev", t, variant="accent", width=316, height=28, font_size=12.0)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 180" role="img" aria-label="BlackBadHope Integrity Harness">
+  <defs>
+    <pattern id="ban-grid-{theme_name}" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="{t["grid_dot"]}" opacity="{t["grid_opacity"]}"/>
+    </pattern>
+  </defs>
+  <rect width="1160" height="180" fill="{t["bg_canvas"]}"/>
+  <rect x="16" y="16" width="1128" height="148" rx="16" fill="{t["bg_surface"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <rect x="17" y="17" width="1126" height="146" rx="15" fill="url(#ban-grid-{theme_name})"/>
+  {shield_mark(48, 69, t, 42)}
+  <text x="108" y="86" font-family="{SANS}" font-size="24" font-weight="700" letter-spacing="-0.02em" fill="{t["text_primary"]}">BlackBadHope · Integrity Harness</text>
+  <text x="108" y="112" font-family="{SANS}" font-size="14" fill="{t["text_secondary"]}">Mechanical OS-level safety, token forensics, cryptographic evidence gates &amp; cross-host governance.</text>
+  {p_right}
 </svg>
-"""
+'''
+
+
+def build_badge(label: str, value: str, *, accent: bool = False) -> str:
+    lw = max(56, int(len(label) * 6.9 + 20))
+    rw = max(46, int(len(value) * 6.9 + 20))
+    total = lw + rw
+    val_color = "#58a6ff" if accent else "#e6edf3"
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{total}" height="24" viewBox="0 0 {total} 24" role="img" aria-label="{escape(label)}: {escape(value)}">
+  <rect x="0.5" y="0.5" width="{total - 1}" height="23" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <rect x="{lw}" y="1" width="{rw - 1}" height="22" rx="5" fill="#0d1117"/>
+  <rect x="{lw}" y="1" width="6" height="22" fill="#0d1117"/>
+  <line x1="{lw}" y1="1" x2="{lw}" y2="23" stroke="#30363d" stroke-width="1"/>
+  <text x="{lw / 2:.1f}" y="16" text-anchor="middle" font-family="{SANS}" font-size="11.5" font-weight="500" fill="#9198a1">{escape(label)}</text>
+  <text x="{lw + rw / 2:.1f}" y="16" text-anchor="middle" font-family="{MONO}" font-size="11.5" font-weight="600" fill="{val_color}">{escape(value)}</text>
+</svg>
+'''
 
 
 def main() -> None:
-    files = {
-        "banner-dark.svg": build_banner("dark"),
-        "banner-light.svg": build_banner("light"),
-        "ecosystem-dark.svg": build_ecosystem("dark"),
-        "ecosystem-light.svg": build_ecosystem("light"),
-        "badge-site.svg": build_badge("control plane", "integrityharness.dev", "#2563EB"),
-        "badge-repos.svg": build_badge("open-source", "6 public repos", "#0D9488"),
-        "badge-os.svg": build_badge("platforms", "Windows · Linux · macOS", "#7C3AED"),
-        "badge-deps.svg": build_badge("cli tools", "Python stdlib · 0 deps", "#D97706"),
-        "badge-license.svg": build_badge("license", "MIT", "#059669"),
-    }
+    for theme in ("dark", "light"):
+        (OUT_DIR / f"hero-{theme}.svg").write_text(build_hero(theme), encoding="utf-8")
+        (OUT_DIR / f"ecosystem-{theme}.svg").write_text(build_ecosystem(theme), encoding="utf-8")
+        (OUT_DIR / f"banner-{theme}.svg").write_text(build_banner(theme), encoding="utf-8")
 
-    for name, content in files.items():
-        path = OUT_DIR / name
-        path.write_text(content, encoding="utf-8", newline="\n")
-        ET.parse(path)
-        print(f"OK {path.name} ({len(content)} bytes)")
+    badges = {
+        "badge-site.svg": ("Control Plane", "integrityharness.dev", True),
+        "badge-repos.svg": ("Open-Source", "7 public repos", True),
+        "badge-os.svg": ("Platforms", "Windows · Linux · macOS", False),
+        "badge-deps.svg": ("CLI Tools", "Python stdlib · 0 deps", False),
+        "badge-license.svg": ("License", "MIT", False),
+    }
+    for filename, (k, v, acc) in badges.items():
+        (OUT_DIR / filename).write_text(build_badge(k, v, accent=acc), encoding="utf-8")
+
+    print(f"Generated {len(badges) + 6} SVGs in {OUT_DIR}")
 
 
 if __name__ == "__main__":
