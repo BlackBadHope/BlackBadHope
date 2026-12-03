@@ -49,26 +49,33 @@ Prompt-only guardrails fail in long autonomous sessions. Real safety belongs at 
 
 | Repository | What It Solves | Stack & Verified Status |
 | :--- | :--- | :--- |
-| **[agent-killswitch](https://github.com/BlackBadHope/agent-killswitch)** | OS process-tree emergency stop that AI agents can trigger (`panic`), but cannot reverse (`resume` walks Win32 / `/proc` / `ps` and refuses LLM ancestors with `exit 3`). Native 5-IDE hooks (`install-hooks --all`) + firewall cutoff. | MIT · Python 3.10+ stdlib · `v0.3.1` · 66 tests · PyPI: `integrity-killswitch` |
-| **[agent-token-forensics](https://github.com/BlackBadHope/agent-token-forensics)** | Strictly read-only JSONL analyzer that pinpoints exact prompt-cache bust turns, compaction inflection points, and identical tool retry loops burning 30–55% quota. | MIT · Python 3.10+ stdlib · `v0.1.1` · 39 tests · PyPI: `agent-token-forensics` |
-| **[evidence-gate](https://github.com/BlackBadHope/evidence-gate)** | SHA-256 digest-bound test & monitor verification gates + anti-loop rate-limit FSM so coding agents stop re-running identical suites on unchanged trees. | MIT · Python 3.10+ stdlib · `v0.1.1` · 35 tests (36 incl. POSIX) · PyPI: `integrity-evidence-gate` |
-| **[integrity-web-gate](https://github.com/BlackBadHope/integrity-web-gate)** | Safe 3-tier web driver & execution firewall MCP for AI agents, DevOps workflows, and legacy web UIs. | MIT · Python · MCP |
-| **[integrity-platform](https://github.com/BlackBadHope/integrity-platform)** | Platform 2.0 core: Go daemon (`integrityd`) + Cloudflare Durable Object SQLite Control Plane + Ed25519 JWKS Witness audit trails + zero-vendor-backdoor killswitch. | Go 1.23+ · Cloudflare Workers DO · Ed25519 JWKS |
-| **[neon-studio](https://github.com/BlackBadHope/neon-studio)** | Fail-closed local Gemini coding harness with atomic CAS patches, secret scrubber, GO-gate enforcement, and 3-stage cross-review. | MIT · `v0.3.0` · Local Gemini API / CLI + optional Web UI |
-| **[integrity-landing](https://github.com/BlackBadHope/integrity-landing)** | Global Cloudflare Pages UI (`integrityharness.dev`), Edge Control Plane API (Fleet PANIC, Cloud Witness, Creem licensing) & Platform 2.0 Strangler Proxy. | Cloudflare Pages + Functions · `v1.3.0` · 38 tests (30 JS + 8 Py) |
+| **[agent-killswitch](https://github.com/BlackBadHope/agent-killswitch)** | OS process-tree emergency stop (`panic` / `resume` blocks LLM ancestors with `exit 3`), fail-closed missing state, atomic lockfile, native 5-IDE hooks (`install-hooks --all`) + firewall cutoff. | MIT · Python 3.10+ stdlib · `v0.3.3` · PyPI: `integrity-killswitch` + Official MCP Registry |
+| **[agent-token-forensics](https://github.com/BlackBadHope/agent-token-forensics)** | Strictly read-only JSONL analyzer & hardened MCP server (allowlisted roots) pinpointing prompt-cache bust turns, compaction inflections, and identical tool retry loops burning 30–55% quota. | MIT · Python 3.10+ stdlib · `v0.2.0` · PyPI: `agent-token-forensics` + Official MCP Registry |
+| **[evidence-gate](https://github.com/BlackBadHope/evidence-gate)** | SHA-256 digest-bound test & monitor verification gates + anti-loop rate-limit FSM so coding agents stop re-running identical suites on unchanged trees. | MIT · Python 3.10+ stdlib · `v0.1.2` · PyPI: `integrity-evidence-gate` |
+| **[integrity-web-gate](https://github.com/BlackBadHope/integrity-web-gate)** | Safe 3-tier web driver & execution firewall MCP (`allow_writes=False` default), fuzzer-hardened (`1,826 → 0` B3 findings across `PathJail`, `SecretScrubber` & SSRF), 25 declarative recipes & transactional rollback. | MIT · Python 3.10+ stdlib · `v0.2.0` · Install via `git+https://...` |
+| **[integrity-platform](https://github.com/BlackBadHope/integrity-platform)** | Platform 2.0 core: hardened Go daemon (`integrityd` with persistent bounded GO-Token nonce store, HTTPS-pinned JWKS & authenticated `0700` IPC) + Cloudflare Durable Object SQLite + Ed25519 JWKS Witness + zero-vendor-backdoor killswitch. | MIT · Go 1.23+ · Cloudflare Workers DO · `v2.0.0-alpha.2` |
+| **[neon-studio](https://github.com/BlackBadHope/neon-studio)** | 100% ToS-compliant fail-closed local Gemini coding harness (**Official Gemini API**, **Official Gemini CLI**, and **Human-in-the-Loop Copy-Paste Bridge**) with atomic CAS patches, secret scrubber, GO-gate enforcement & 3-stage cross-review. | MIT · Python 3.10+ stdlib · `v0.4.0` · Install via `git+https://...` |
+| **[integrity-landing](https://github.com/BlackBadHope/integrity-landing)** | Global Cloudflare Pages UI (`integrityharness.dev`), Edge Control Plane API (Fleet PANIC, Cloud Witness, Creem licensing, edge-cached Bot Radar) & Platform 2.0 Strangler Proxy. | MIT · Cloudflare Pages + Functions · 64 tests (56 JS + 8 Py) |
 
 ---
 
 ## Quick Install
 
-Install all three zero-dependency MIT Python guardrails in one command:
+Install the three zero-dependency MIT Python guardrails live on PyPI:
 
 ```bash
 pip install integrity-killswitch agent-token-forensics integrity-evidence-gate
 ```
 
+Install `integrity-web-gate` and `neon-studio` directly from GitHub:
+
+```bash
+pip install git+https://github.com/BlackBadHope/integrity-web-gate.git
+pip install git+https://github.com/BlackBadHope/neon-studio.git
+```
+
 > [!NOTE]
-> Use the exact scoped PyPI package names **`integrity-killswitch`** and **`integrity-evidence-gate`** (never unscoped third-party names).
+> Always use the exact scoped PyPI package names **`integrity-killswitch`**, **`agent-token-forensics`**, and **`integrity-evidence-gate`** (and `git+https://...` for `integrity-web-gate` and `neon-studio` — never unscoped third-party PyPI names).
 
 ---
 
@@ -86,3 +93,7 @@ pip install integrity-killswitch agent-token-forensics integrity-evidence-gate
 - **Dev.to (Engineering Deep-Dives):** [@blackbadhope](https://dev.to/blackbadhope)
 - **LinkedIn:** [Ilia Pikalov](https://www.linkedin.com/in/ilia-pikalov-312b73376/)
 - **Bluesky:** [@integrityo.bsky.social](https://bsky.app/profile/integrityo.bsky.social)
+
+---
+
+*Independent Open-Source Project: Integrity Harness is maintained independently by BlackBadHope under the MIT License and is not affiliated with, endorsed by, or sponsored by Google, Anthropic, OpenAI, Cloudflare, Cursor, or any other third-party vendor. All third-party product names and trademarks remain the property of their respective owners.*
