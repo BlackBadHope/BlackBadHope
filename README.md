@@ -49,13 +49,16 @@ Prompt-only guardrails fail in long autonomous sessions. Real safety belongs at 
 
 | Repository | What It Solves | Stack & Verified Status |
 | :--- | :--- | :--- |
-| **[agent-killswitch](https://github.com/BlackBadHope/agent-killswitch)** | OS process-tree emergency stop (`panic` / `resume` blocks LLM ancestors with `exit 3`), vendor-agnostic time-bounded **Break-Glass** (default OFF, `master_panic` wins), fail-closed missing state, native 5-IDE hooks (`install-hooks --all`) + firewall cutoff. | MIT · Python 3.10+ stdlib · `v0.3.3` · PyPI: `integrity-killswitch` + Official MCP Registry |
-| **[agent-token-forensics](https://github.com/BlackBadHope/agent-token-forensics)** | Strictly read-only JSONL analyzer & hardened MCP server (allowlisted roots) pinpointing prompt-cache bust turns, compaction inflections, and identical tool retry loops burning 30–55% quota. | MIT · Python 3.10+ stdlib · `v0.2.0` · PyPI: `agent-token-forensics` + Official MCP Registry |
-| **[evidence-gate](https://github.com/BlackBadHope/evidence-gate)** | SHA-256 digest-bound test & monitor verification gates + anti-loop rate-limit FSM so coding agents stop re-running identical suites on unchanged trees. | MIT · Python 3.10+ stdlib · `v0.1.2` · PyPI: `integrity-evidence-gate` |
-| **[integrity-web-gate](https://github.com/BlackBadHope/integrity-web-gate)** | Safe 3-tier web driver & execution firewall MCP (`allow_writes=False` default), fuzzer-hardened (`1,826 → 0` B3 findings across `PathJail`, `SecretScrubber` & SSRF), 25 declarative recipes & transactional rollback. | MIT · Python 3.10+ stdlib · `v0.2.0` · Install via `git+https://...` |
-| **[integrity-platform](https://github.com/BlackBadHope/integrity-platform)** | Platform 2.0 core: hardened Go daemon (`integrityd` with persistent bounded GO-Token nonce store, HTTPS-pinned JWKS & authenticated `0700` IPC) + Cloudflare Durable Object SQLite + Ed25519 JWKS Witness + zero-vendor-backdoor killswitch. | MIT · Go 1.23+ · Cloudflare Workers DO · `v2.0.0-alpha.2` |
-| **[neon-studio](https://github.com/BlackBadHope/neon-studio)** | 100% Google ToS-compliant fail-closed local Gemini coding harness (**Official Gemini API**, **Official CLI**, **HITL Copy-Paste Bridge**) with Unified SQLite WAL store (Prompt Queue, Checkpoints & 1-click CAS Diff Rewind), fail-closed Security HUD clamping, Kahn Swarm Core, secret scrubber, Scoped GO-gates & SHA-256 P0 ledger. | MIT · Python 3.10+ stdlib (0 core deps) · `v0.5.0` · 98/98 pytest · Install via `git+https://...` |
-| **[integrity-landing](https://github.com/BlackBadHope/integrity-landing)** | Global Cloudflare Pages UI (`integrityharness.dev`), Edge Control Plane API (Fleet PANIC, Cloud Witness, Creem licensing, **7-platform Zero-LLM Bot Radar v2.3** for X/Bluesky/GitHub/Dev Forums/Habr + 643-account Prototype Index) & Platform 2.0 Strangler Proxy. | MIT · Cloudflare Pages + Functions · 67 tests (59 JS + 8 Py) |
+| **[agent-killswitch](https://github.com/BlackBadHope/agent-killswitch)** | OS process-tree emergency stop (`panic` / `resume` blocks LLM ancestors with `exit 3`), vendor-agnostic time-bounded **Break-Glass** (default OFF, `master_panic` wins), fail-closed missing state, native 5-IDE hooks (`install-hooks --all`) + firewall cutoff. | MIT · Python 3.10+ stdlib · `v0.3.3` · 103 tests · PyPI: `integrity-killswitch` + Official MCP Registry |
+| **[agent-token-forensics](https://github.com/BlackBadHope/agent-token-forensics)** | Strictly read-only JSONL analyzer & hardened MCP server (allowlisted roots) pinpointing prompt-cache bust turns, compaction inflections, and identical tool retry loops burning 30–55% quota. | MIT · Python 3.10+ stdlib · `v0.2.0` · 41 tests · PyPI: `agent-token-forensics` + Official MCP Registry |
+| **[evidence-gate](https://github.com/BlackBadHope/evidence-gate)** | SHA-256 digest-bound test & monitor verification gates + anti-loop rate-limit FSM so coding agents stop re-running identical suites on unchanged trees. | MIT · Python 3.10+ stdlib · `v0.1.2` · 36 tests · PyPI: `integrity-evidence-gate` |
+| **[integrity-web-gate](https://github.com/BlackBadHope/integrity-web-gate)** | Safe 3-tier web driver & execution firewall MCP (`allow_writes=False` default), fuzzer-hardened (`1,826 → 0` B3 findings across `PathJail`, `SecretScrubber` & SSRF), 9 MCP tools, 25 declarative recipes & transactional rollback. | MIT · Python 3.10+ stdlib · `v0.2.0` · 45 tests · PyPI: `integrity-web-gate` |
+| **[agent-governance-suite](https://github.com/BlackBadHope/agent-governance-suite)** | Deterministic policy compiler, `decide()` governance engine (`88.7 µs/eval`), context guard (`4.18 µs/eval`), manifest verifier & atomic multi-agent lock barrier. | MIT · Python 3.10+ stdlib · `v0.2.0` · 28 tests · Install via `git+https://...` |
+| **[integrity-platform](https://github.com/BlackBadHope/integrity-platform)** | Platform 2.0 core: hardened Go daemon (`integrityd` with persistent bounded GO-Token nonce store, HTTPS-pinned JWKS & authenticated `0700` IPC) + Cloudflare Durable Object SQLite + Ed25519 JWKS Witness + zero-vendor-backdoor killswitch. | MIT · Go 1.23+ · Cloudflare Workers DO · `v2.0.0-alpha.2` · 37 tests |
+| **[neon-studio](https://github.com/BlackBadHope/neon-studio)** | 100% Google ToS-compliant fail-closed local Gemini coding harness (**Official Gemini API**, **Official CLI**, **HITL Copy-Paste Bridge**) with Unified SQLite WAL store (Prompt Queue, Checkpoints & 1-click CAS Diff Rewind), fail-closed Security HUD clamping, Kahn Swarm Core, secret scrubber, Scoped GO-gates & SHA-256 P0 ledger. | MIT · Python 3.10+ stdlib (0 core deps) · `v0.5.0` · 98 tests · Install via `git+https://...` |
+| **[swarm-consensus-kit](https://github.com/BlackBadHope/swarm-consensus-kit)** | Zero-dependency orthogonal multi-agent consensus scoring (`0.41 ms`) & fail-closed compaction (`0.14 ms`) primitives for swarm verification gates. | MIT · Python 3.10+ stdlib · `v0.2.0` · 30 tests · Install via `git+https://...` |
+| **[uroboros-audit-kit](https://github.com/BlackBadHope/uroboros-audit-kit)** | Static/corridor T0 security & integrity audit primitives with linear-time secret redaction (`200 KB` in `70.4 ms`) and cross-platform UTF-8 safety. | MIT · Python 3.10+ stdlib · `v0.1.1` · 20 tests · Install via `git+https://...` |
+| **[integrity-landing](https://github.com/BlackBadHope/integrity-landing)** | Global Cloudflare Pages UI (`integrityharness.dev`), Edge Control Plane API (Fleet PANIC, Cloud Witness, Creem licensing, **7-platform Zero-LLM Bot Radar v2.3** for X/Bluesky/GitHub/Dev Forums/Habr + 643-account Prototype Index) & Platform 2.0 Strangler Proxy. | MIT · Cloudflare Pages + Functions · 68 tests (60 JS + 8 Py) |
 
 ### Verified Local Hook Performance (Dec 2026 · 25 Optimization Waves)
 
@@ -71,21 +74,23 @@ Same-host before/after benchmarks against reconstructed pre-Wave-1 preimages (ze
 
 ## Quick Install
 
-Install the three zero-dependency MIT Python guardrails live on PyPI:
+Install the four zero-dependency MIT Python guardrails live on PyPI:
 
 ```bash
-pip install integrity-killswitch agent-token-forensics integrity-evidence-gate
+pip install integrity-killswitch agent-token-forensics integrity-evidence-gate integrity-web-gate
 ```
 
-Install `integrity-web-gate` and `neon-studio` directly from GitHub:
+Install `neon-studio`, `agent-governance-suite`, `swarm-consensus-kit`, and `uroboros-audit-kit` directly from GitHub:
 
 ```bash
-pip install git+https://github.com/BlackBadHope/integrity-web-gate.git
 pip install git+https://github.com/BlackBadHope/neon-studio.git
+pip install git+https://github.com/BlackBadHope/agent-governance-suite.git
+pip install git+https://github.com/BlackBadHope/swarm-consensus-kit.git
+pip install git+https://github.com/BlackBadHope/uroboros-audit-kit.git
 ```
 
 > [!NOTE]
-> Always use the exact scoped PyPI package names **`integrity-killswitch`**, **`agent-token-forensics`**, and **`integrity-evidence-gate`** (and `git+https://...` for `integrity-web-gate` and `neon-studio` — never unscoped third-party PyPI names).
+> Always use the exact scoped PyPI package names **`integrity-killswitch`**, **`agent-token-forensics`**, **`integrity-evidence-gate`**, and **`integrity-web-gate`** (and `git+https://...` for `neon-studio` and the governance/audit kits — never unscoped third-party PyPI names).
 
 ---
 
