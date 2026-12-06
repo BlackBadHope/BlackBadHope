@@ -54,8 +54,18 @@ Prompt-only guardrails fail in long autonomous sessions. Real safety belongs at 
 | **[evidence-gate](https://github.com/BlackBadHope/evidence-gate)** | SHA-256 digest-bound test & monitor verification gates + anti-loop rate-limit FSM so coding agents stop re-running identical suites on unchanged trees. | MIT · Python 3.10+ stdlib · `v0.1.2` · PyPI: `integrity-evidence-gate` |
 | **[integrity-web-gate](https://github.com/BlackBadHope/integrity-web-gate)** | Safe 3-tier web driver & execution firewall MCP (`allow_writes=False` default), fuzzer-hardened (`1,826 → 0` B3 findings across `PathJail`, `SecretScrubber` & SSRF), 25 declarative recipes & transactional rollback. | MIT · Python 3.10+ stdlib · `v0.2.0` · Install via `git+https://...` |
 | **[integrity-platform](https://github.com/BlackBadHope/integrity-platform)** | Platform 2.0 core: hardened Go daemon (`integrityd` with persistent bounded GO-Token nonce store, HTTPS-pinned JWKS & authenticated `0700` IPC) + Cloudflare Durable Object SQLite + Ed25519 JWKS Witness + zero-vendor-backdoor killswitch. | MIT · Go 1.23+ · Cloudflare Workers DO · `v2.0.0-alpha.2` |
-| **[neon-studio](https://github.com/BlackBadHope/neon-studio)** | 100% ToS-compliant fail-closed local Gemini coding harness (**Official Gemini API**, **Official Gemini CLI**, and **Human-in-the-Loop Copy-Paste Bridge**) with atomic CAS patches, secret scrubber, GO-gate enforcement & 3-stage cross-review. | MIT · Python 3.10+ stdlib · `v0.4.0` · Install via `git+https://...` |
+| **[neon-studio](https://github.com/BlackBadHope/neon-studio)** | 100% Google ToS-compliant fail-closed local Gemini coding harness (**Official Gemini API**, **Official CLI**, **HITL Copy-Paste Bridge**) with Unified SQLite WAL store (Prompt Queue, Checkpoints & 1-click CAS Diff Rewind), fail-closed Security HUD clamping, Kahn Swarm Core, secret scrubber, Scoped GO-gates & SHA-256 P0 ledger. | MIT · Python 3.10+ stdlib (0 core deps) · `v0.5.0` · 98/98 pytest · Install via `git+https://...` |
 | **[integrity-landing](https://github.com/BlackBadHope/integrity-landing)** | Global Cloudflare Pages UI (`integrityharness.dev`), Edge Control Plane API (Fleet PANIC, Cloud Witness, Creem licensing, **7-platform Zero-LLM Bot Radar v2.3** for X/Bluesky/GitHub/Dev Forums/Habr + 643-account Prototype Index) & Platform 2.0 Strangler Proxy. | MIT · Cloudflare Pages + Functions · 67 tests (59 JS + 8 Py) |
+
+### Verified Local Hook Performance (Dec 2026 · 25 Optimization Waves)
+
+Same-host before/after benchmarks against reconstructed pre-Wave-1 preimages (zero mocks, `166/166` tests PASS in `5.46s`, `0` security regressions; `S_ISLNK`, `O_NOFOLLOW`, `allow_nan=False`, and atomic `fsync` preserved):
+
+- **PreToolUse E2E subprocess p50:** `177.20 → 85.10 ms` (`-52.0%`, `2.08×`)
+- **Hook cold import:** `154.55 → 45.07 ms` (`-70.8%`, `3.43×`)
+- **Secret scanner:** `0.867 → 0.051 ms` (`-94.1%`, `17.01×`)
+- **Fast file SHA-256 check:** `0.321 → 0.027 ms` (`-91.6%`, `11.96×`)
+- **120-file state GC:** `7.849 → 0.642 ms` (`-91.8%`, `12.23×`)
 
 ---
 
