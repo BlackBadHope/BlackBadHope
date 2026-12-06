@@ -111,18 +111,21 @@ def build_hero(theme_name: str) -> str:
         ("agent-token-forensics", "Read-only JSONL cache-cliff & loop analyzer", "Python · v0.2.0"),
         ("evidence-gate", "SHA-256 digest-bound verification & anti-loop FSM", "Python · v0.1.2"),
         ("integrity-web-gate", "Safe 3-tier web driver & execution firewall MCP", "Python · v0.2.0"),
-        ("integrity-platform", "Go <2ms integrityd + DO SQLite + Ed25519 JWKS", "Go · v2.0-a2"),
+        ("agent-governance-suite", "Deterministic policy compiler & decide() engine", "Python · v0.2.0"),
+        ("swarm-consensus-kit", "Zero-LLM heartbeat & orthogonal consensus gate", "Python · v0.2.0"),
+        ("uroboros-audit-kit", "T0 corridor audit, pedigree & linear redactor", "Python · v0.1.1"),
+        ("integrity-platform", "Go <2ms integrityd + DO SQLite + Ed25519 JWKS", "Go · v2.0-a1"),
         ("neon-studio", "Fail-closed local Gemini harness & SQLite WAL", "MIT · v0.5.0"),
         ("integrity-landing", "Global Pages UI & Edge Control Plane API", "CF Pages · v1.3"),
     ]
 
-    p1, w1 = pill(44, 214, "10 open-source repos", t, variant="accent", width=164)
-    p2, w2 = pill(44 + w1 + 10, 214, "Windows · Linux · macOS", t, width=188)
-    p3, _ = pill(44 + w1 + 10 + w2 + 10, 214, "MIT", t, width=48)
+    p1, w1 = pill(44, 232, "10 open-source repos", t, variant="accent", width=164)
+    p2, w2 = pill(44 + w1 + 10, 232, "Windows · Linux · macOS", t, width=188)
+    p3, _ = pill(44 + w1 + 10 + w2 + 10, 232, "MIT", t, width=48)
 
     rows_svg: list[str] = []
-    start_y = 86
-    row_h = 38
+    start_y = 84
+    row_h = 37
     for idx, (name, desc, tag) in enumerate(repos):
         ry = start_y + idx * row_h
         if idx > 0:
@@ -130,51 +133,52 @@ def build_hero(theme_name: str) -> str:
                 f'<line x1="564" y1="{ry}" x2="1096" y2="{ry}" '
                 f'stroke="{t["border"]}" stroke-width="1" opacity="0.65"/>'
             )
-        tag_svg, _ = pill(984, ry + 7, tag, t, width=112, height=24, font_size=11.0)
+        tag_svg, _ = pill(984, ry + 7, tag, t, width=112, height=22, font_size=10.5)
         rows_svg.append(
-            f'<text x="564" y="{ry + 17}" font-family="{MONO}" font-size="12.5" '
+            f'<text x="564" y="{ry + 16}" font-family="{MONO}" font-size="12" '
             f'font-weight="600" fill="{t["text_primary"]}">{escape(name)}</text>'
-            f'<text x="564" y="{ry + 33}" font-family="{SANS}" font-size="11.5" '
+            f'<text x="564" y="{ry + 31}" font-family="{SANS}" font-size="11" '
             f'fill="{t["text_secondary"]}">{escape(desc)}</text>'
             f'{tag_svg}'
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 400" role="img" aria-label="BlackBadHope Integrity Harness — 10 Open-Source Repositories">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 500" role="img" aria-label="BlackBadHope Integrity Harness — 10 Open-Source Repositories">
   <defs>
     <pattern id="grid-{theme_name}" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="1.5" cy="1.5" r="1" fill="{t["grid_dot"]}" opacity="{t["grid_opacity"]}"/>
     </pattern>
   </defs>
 
-  <rect width="1160" height="400" fill="{t["bg_canvas"]}"/>
-  <rect x="16" y="16" width="1128" height="368" rx="16" fill="{t["bg_surface"]}" stroke="{t["border"]}" stroke-width="1"/>
-  <rect x="17" y="17" width="1126" height="366" rx="15" fill="url(#grid-{theme_name})"/>
+  <rect width="1160" height="500" fill="{t["bg_canvas"]}"/>
+  <rect x="16" y="16" width="1128" height="468" rx="16" fill="{t["bg_surface"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <rect x="17" y="17" width="1126" height="466" rx="15" fill="url(#grid-{theme_name})"/>
 
   <!-- Left Editorial Column -->
-  {shield_mark(44, 48, t, 42)}
-  <text x="102" y="66" font-family="{SANS}" font-size="24" font-weight="700" letter-spacing="-0.02em" fill="{t["text_primary"]}">BlackBadHope</text>
-  <text x="102" y="88" font-family="{SANS}" font-size="15" font-weight="600" fill="{t["accent"]}">Integrity Harness</text>
+  {shield_mark(44, 56, t, 42)}
+  <text x="102" y="74" font-family="{SANS}" font-size="24" font-weight="700" letter-spacing="-0.02em" fill="{t["text_primary"]}">BlackBadHope</text>
+  <text x="102" y="96" font-family="{SANS}" font-size="15" font-weight="600" fill="{t["accent"]}">Integrity Harness</text>
 
-  <text x="44" y="132" font-family="{SANS}" font-size="14" fill="{t["text_secondary"]}">Mechanical OS-level safety, token forensics, and</text>
-  <text x="44" y="154" font-family="{SANS}" font-size="14" fill="{t["text_secondary"]}">cryptographic evidence gates for AI coding agents.</text>
-  <text x="44" y="182" font-family="{SANS}" font-size="13" fill="{t["text_muted"]}">Claude Code · Codex CLI · Cursor · Gemini CLI · Antigravity</text>
+  <text x="44" y="144" font-family="{SANS}" font-size="14" fill="{t["text_secondary"]}">Mechanical OS-level safety, token forensics, and</text>
+  <text x="44" y="166" font-family="{SANS}" font-size="14" fill="{t["text_secondary"]}">cryptographic evidence gates for AI coding agents.</text>
+  <text x="44" y="198" font-family="{SANS}" font-size="13" fill="{t["text_muted"]}">Claude Code · Codex CLI · Cursor · Gemini CLI · Antigravity</text>
 
   {p1}
   {p2}
   {p3}
 
   <!-- Install Command Box -->
-  <rect x="44" y="264" width="472" height="92" rx="12" fill="{t["bg_inset"]}" stroke="{t["border"]}" stroke-width="1"/>
-  <text x="62" y="290" font-family="{MONO}" font-size="11.5" fill="{t["text_muted"]}"># Install zero-dependency MIT Python guardrails</text>
-  <text x="62" y="314" font-family="{MONO}" font-size="12.5" font-weight="600" fill="{t["accent"]}">$</text>
-  <text x="76" y="314" font-family="{MONO}" font-size="12.5" fill="{t["text_primary"]}">pip install integrity-killswitch \\</text>
-  <text x="76" y="336" font-family="{MONO}" font-size="12.5" fill="{t["text_primary"]}">agent-token-forensics integrity-evidence-gate</text>
+  <rect x="44" y="292" width="472" height="114" rx="12" fill="{t["bg_inset"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <text x="62" y="318" font-family="{MONO}" font-size="11.5" fill="{t["text_muted"]}"># Install zero-dependency MIT Python guardrails</text>
+  <text x="62" y="344" font-family="{MONO}" font-size="12.5" font-weight="600" fill="{t["accent"]}">$</text>
+  <text x="76" y="344" font-family="{MONO}" font-size="12.5" fill="{t["text_primary"]}">pip install integrity-killswitch \\</text>
+  <text x="76" y="366" font-family="{MONO}" font-size="12.5" fill="{t["text_primary"]}">agent-token-forensics integrity-evidence-gate \\</text>
+  <text x="76" y="388" font-family="{MONO}" font-size="12.5" fill="{t["text_primary"]}">integrity-web-gate</text>
 
-  <!-- Right 7-Repo Index Card -->
-  <rect x="544" y="40" width="572" height="320" rx="12" fill="{t["bg_elevated"]}" stroke="{t["border"]}" stroke-width="1"/>
-  <line x1="544" y1="80" x2="1116" y2="80" stroke="{t["border"]}" stroke-width="1"/>
-  <text x="564" y="64" font-family="{MONO}" font-size="12" font-weight="600" fill="{t["text_secondary"]}">integrity-harness / 10 public repositories</text>
-  <text x="1096" y="64" text-anchor="end" font-family="{MONO}" font-size="12" font-weight="600" fill="{t["accent"]}">integrityharness.dev</text>
+  <!-- Right 10-Repo Index Card -->
+  <rect x="544" y="38" width="572" height="424" rx="12" fill="{t["bg_elevated"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <line x1="544" y1="78" x2="1116" y2="78" stroke="{t["border"]}" stroke-width="1"/>
+  <text x="564" y="62" font-family="{MONO}" font-size="12" font-weight="600" fill="{t["text_secondary"]}">integrity-harness / 10 open-source repositories</text>
+  <text x="1096" y="62" text-anchor="end" font-family="{MONO}" font-size="12" font-weight="600" fill="{t["accent"]}">integrityharness.dev</text>
 
   {''.join(rows_svg)}
 </svg>
@@ -185,10 +189,10 @@ def build_ecosystem(theme_name: str) -> str:
     t = THEMES[theme_name]
 
     tier1 = [
-        ("agent-killswitch", "OS process-tree emergency stop", "Blocks LLM resume (exit 3)", "v0.3.3 · 103 tests"),
-        ("agent-token-forensics", "Read-only JSONL cost forensics", "Finds cache cliffs & retry loops", "v0.2.0 · 41 tests"),
-        ("evidence-gate", "SHA-256 digest-bound test gates", "Halts re-runs on unchanged trees", "v0.1.2 · 36 tests"),
-        ("integrity-web-gate", "Safe 3-tier web driver MCP", "Execution firewall for web UIs", "v0.2.0 · 45 tests"),
+        ("agent-killswitch", "OS process-tree emergency stop", "11.19 ms p50 · blocks resume (exit 3)", "v0.3.3 · 103 tests"),
+        ("agent-token-forensics", "Read-only JSONL cost forensics", "108.7k turns/s · cache-cliff radar", "v0.2.0 · 41 tests"),
+        ("evidence-gate", "SHA-256 digest-bound test gates", "34.2x in-proc / 4.04x CLI speedup", "v0.1.2 · 35 pass"),
+        ("integrity-web-gate", "Safe 3-tier web driver MCP", "9.14 ms p50 · 790.7 req/s · -81.9% tok", "v0.2.0 · 45 tests"),
     ]
 
     t1_cards: list[str] = []
@@ -198,21 +202,39 @@ def build_ecosystem(theme_name: str) -> str:
         t1_cards.append(
             f'<rect x="{cx}" y="114" width="256" height="136" rx="12" fill="{t["bg_elevated"]}" stroke="{t["border"]}" stroke-width="1"/>'
             f'<text x="{cx + 16}" y="142" font-family="{MONO}" font-size="13.5" font-weight="700" fill="{t["text_primary"]}">{escape(title)}</text>'
-            f'<text x="{cx + 16}" y="168" font-family="{SANS}" font-size="12.5" fill="{t["text_secondary"]}">{escape(l1)}</text>'
-            f'<text x="{cx + 16}" y="188" font-family="{SANS}" font-size="12.5" fill="{t["text_secondary"]}">{escape(l2)}</text>'
+            f'<text x="{cx + 16}" y="168" font-family="{SANS}" font-size="12" fill="{t["text_secondary"]}">{escape(l1)}</text>'
+            f'<text x="{cx + 16}" y="188" font-family="{SANS}" font-size="11.5" fill="{t["text_secondary"]}">{escape(l2)}</text>'
             f'{tag_svg}'
         )
 
-    p_core, _ = pill(422, 302, "Platform 2.0 Core", t, variant="accent", width=134, height=24, font_size=11.5)
-    p_core_meta, _ = pill(60, 384, "Go 1.23 + Node 24 · 37 tests · Ed25519 JWKS · 0 runtime deps", t, width=496, height=24, font_size=11.5)
+    tier2_kits = [
+        ("agent-governance-suite", "Deterministic policy compiler & lock barrier", "decide() 0.85 µs/eval · 1.18M evals/s", "v0.2.0 · 28 tests"),
+        ("swarm-consensus-kit", "Zero-LLM heartbeat & orthogonal consensus", "17.68 µs/eval · 24.6 µs packet isolation", "v0.2.0 · 30 tests"),
+        ("uroboros-audit-kit", "T0 corridor audit, pedigree & secret redactor", "9.73 µs/route · 1.28 µs blast · 4.71 MB/s", "v0.1.1 · 20 tests"),
+    ]
 
-    p_neon, _ = pill(984, 302, "Local Harness", t, width=116, height=24, font_size=11.5)
-    p_neon_meta, _ = pill(604, 384, "MIT · v0.5.0 · 98 tests · Local Gemini API / CLI + Web UI", t, width=496, height=24, font_size=11.5)
+    t2_cards: list[str] = []
+    for idx, (title, l1, l2, tag) in enumerate(tier2_kits):
+        cx = 44 + idx * (346 + 17)
+        tag_svg, _ = pill(cx + 16, 378, tag, t, width=314, height=24, font_size=11.5)
+        t2_cards.append(
+            f'<rect x="{cx}" y="286" width="346" height="130" rx="12" fill="{t["bg_elevated"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<text x="{cx + 16}" y="314" font-family="{MONO}" font-size="13.5" font-weight="700" fill="{t["text_primary"]}">{escape(title)}</text>'
+            f'<text x="{cx + 16}" y="338" font-family="{SANS}" font-size="12" fill="{t["text_secondary"]}">{escape(l1)}</text>'
+            f'<text x="{cx + 16}" y="358" font-family="{SANS}" font-size="11.5" fill="{t["text_secondary"]}">{escape(l2)}</text>'
+            f'{tag_svg}'
+        )
 
-    p_edge, _ = pill(228, 466, "integrityharness.dev", t, variant="accent", width=164, height=24, font_size=11.5)
-    p_edge_meta, _ = pill(816, 480, "CF Pages + Functions · v1.3.0 · 73 tests", t, width=284, height=24, font_size=11.5)
+    p_core, _ = pill(422, 466, "Platform 2.0 Core", t, variant="accent", width=134, height=24, font_size=11.5)
+    p_core_meta, _ = pill(60, 548, "Go 1.23 + Node 24 · 37 tests · allow 4.25 µs · Ed25519 34.98 µs", t, width=496, height=24, font_size=11.0)
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 556" role="img" aria-label="Integrity Harness 10-Repository Ecosystem Architecture Map">
+    p_neon, _ = pill(984, 466, "Local Harness", t, width=116, height=24, font_size=11.5)
+    p_neon_meta, _ = pill(604, 548, "MIT · v0.5.0 · 98 tests · WAL 42 µs (14.5k/s) · CAS 0.206 ms", t, width=496, height=24, font_size=11.0)
+
+    p_edge, _ = pill(228, 630, "integrityharness.dev", t, variant="accent", width=164, height=24, font_size=11.5)
+    p_edge_meta, _ = pill(816, 644, "CF Pages + Functions · v1.3.0 · 73 tests", t, width=284, height=24, font_size=11.5)
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 720" role="img" aria-label="Integrity Harness 10-Repository Ecosystem Architecture Map">
   <defs>
     <pattern id="eco-grid-{theme_name}" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="1.5" cy="1.5" r="1" fill="{t["grid_dot"]}" opacity="{t["grid_opacity"]}"/>
@@ -222,54 +244,67 @@ def build_ecosystem(theme_name: str) -> str:
     </marker>
   </defs>
 
-  <rect width="1160" height="556" fill="{t["bg_canvas"]}"/>
-  <rect x="16" y="16" width="1128" height="524" rx="16" fill="{t["bg_surface"]}" stroke="{t["border"]}" stroke-width="1"/>
-  <rect x="17" y="17" width="1126" height="522" rx="15" fill="url(#eco-grid-{theme_name})"/>
+  <rect width="1160" height="720" fill="{t["bg_canvas"]}"/>
+  <rect x="16" y="16" width="1128" height="688" rx="16" fill="{t["bg_surface"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <rect x="17" y="17" width="1126" height="686" rx="15" fill="url(#eco-grid-{theme_name})"/>
 
   <!-- Header -->
   <text x="44" y="54" font-family="{SANS}" font-size="22" font-weight="700" letter-spacing="-0.02em" fill="{t["text_primary"]}">Integrity Harness Ecosystem (10 Open-Source Repositories)</text>
-  <text x="44" y="76" font-family="{SANS}" font-size="13.5" fill="{t["text_secondary"]}">Three defense tiers spanning local OS &amp; web guardrails, harness &amp; execution firewall core, and global edge control plane.</text>
+  <text x="44" y="76" font-family="{SANS}" font-size="13.5" fill="{t["text_secondary"]}">Four defense tiers spanning local OS/web guardrails, governance &amp; audit kits, platform/harness core, and global edge control plane.</text>
 
-  <!-- Tier 1 Label & Cards -->
-  <text x="44" y="102" font-family="{MONO}" font-size="12" font-weight="600" fill="{t["accent"]}">Tier 1 · Local Guardrails &amp; Web Gate</text>
+  <!-- Tier 1 Label & Cards (4 repos) -->
+  <text x="44" y="102" font-family="{MONO}" font-size="12" font-weight="600" fill="{t["accent"]}">Tier 1 · Local Guardrails &amp; Web Gate (4 repos)</text>
   {''.join(t1_cards)}
 
   <!-- Connectors Tier 1 -> Tier 2 -->
-  <line x1="172" y1="250" x2="172" y2="268" stroke="{t["border_strong"]}" stroke-width="1.2"/>
-  <line x1="444" y1="250" x2="444" y2="268" stroke="{t["border_strong"]}" stroke-width="1.2"/>
-  <line x1="716" y1="250" x2="716" y2="268" stroke="{t["border_strong"]}" stroke-width="1.2"/>
-  <line x1="988" y1="250" x2="988" y2="268" stroke="{t["border_strong"]}" stroke-width="1.2"/>
-  <line x1="172" y1="268" x2="988" y2="268" stroke="{t["border_strong"]}" stroke-width="1.2"/>
-  <line x1="308" y1="268" x2="308" y2="288" stroke="{t["accent"]}" stroke-width="1.5" marker-end="url(#arrow-{theme_name})"/>
-  <line x1="852" y1="268" x2="852" y2="288" stroke="{t["accent"]}" stroke-width="1.5" marker-end="url(#arrow-{theme_name})"/>
+  <line x1="172" y1="250" x2="172" y2="262" stroke="{t["border_strong"]}" stroke-width="1.2"/>
+  <line x1="444" y1="250" x2="444" y2="262" stroke="{t["border_strong"]}" stroke-width="1.2"/>
+  <line x1="716" y1="250" x2="716" y2="262" stroke="{t["border_strong"]}" stroke-width="1.2"/>
+  <line x1="988" y1="250" x2="988" y2="262" stroke="{t["border_strong"]}" stroke-width="1.2"/>
+  <line x1="172" y1="262" x2="988" y2="262" stroke="{t["border_strong"]}" stroke-width="1.2"/>
+  <line x1="217" y1="262" x2="217" y2="282" stroke="{t["accent"]}" stroke-width="1.5" marker-end="url(#arrow-{theme_name})"/>
+  <line x1="580" y1="262" x2="580" y2="282" stroke="{t["accent"]}" stroke-width="1.5" marker-end="url(#arrow-{theme_name})"/>
+  <line x1="943" y1="262" x2="943" y2="282" stroke="{t["accent"]}" stroke-width="1.5" marker-end="url(#arrow-{theme_name})"/>
 
-  <!-- Tier 2 Cards -->
-  <text x="44" y="284" font-family="{MONO}" font-size="12" font-weight="600" fill="{t["accent"]}">Tier 2 · Harness &amp; Platform Core</text>
-
-  <rect x="44" y="292" width="528" height="128" rx="12" fill="{t["bg_elevated"]}" stroke="{t["accent_border"]}" stroke-width="1"/>
-  <text x="60" y="320" font-family="{MONO}" font-size="14.5" font-weight="700" fill="{t["text_primary"]}">integrity-platform</text>
-  {p_core}
-  <text x="60" y="346" font-family="{SANS}" font-size="12.5" fill="{t["text_secondary"]}">Sub-2ms local Go execution firewall (integrityd), single-use Ed25519 JIT</text>
-  <text x="60" y="366" font-family="{SANS}" font-size="12.5" fill="{t["text_secondary"]}">GO-Tokens, Cloudflare TenantDO SQLite &amp; offline JWKS witness audit trails.</text>
-  {p_core_meta}
-
-  <rect x="588" y="292" width="528" height="128" rx="12" fill="{t["bg_elevated"]}" stroke="{t["border"]}" stroke-width="1"/>
-  <text x="604" y="320" font-family="{MONO}" font-size="14.5" font-weight="700" fill="{t["text_primary"]}">neon-studio</text>
-  {p_neon}
-  <text x="604" y="346" font-family="{SANS}" font-size="12.5" fill="{t["text_secondary"]}">Fail-closed local Gemini coding harness with atomic CAS patches,</text>
-  <text x="604" y="366" font-family="{SANS}" font-size="12.5" fill="{t["text_secondary"]}">secret scrubber, scoped GO-gate enforcement &amp; 3-stage cross-review.</text>
-  {p_neon_meta}
+  <!-- Tier 2 Label & Cards (3 repos) -->
+  <text x="44" y="278" font-family="{MONO}" font-size="12" font-weight="600" fill="{t["accent"]}">Tier 2 · Governance, Consensus &amp; Audit Kits (3 repos)</text>
+  {''.join(t2_cards)}
 
   <!-- Connectors Tier 2 -> Tier 3 -->
-  <line x1="308" y1="420" x2="308" y2="448" stroke="{t["accent"]}" stroke-width="1.5" marker-end="url(#arrow-{theme_name})"/>
-  <line x1="852" y1="420" x2="852" y2="448" stroke="{t["accent"]}" stroke-width="1.5" marker-end="url(#arrow-{theme_name})"/>
+  <line x1="217" y1="416" x2="217" y2="432" stroke="{t["border_strong"]}" stroke-width="1.2"/>
+  <line x1="580" y1="416" x2="580" y2="432" stroke="{t["border_strong"]}" stroke-width="1.2"/>
+  <line x1="943" y1="416" x2="943" y2="432" stroke="{t["border_strong"]}" stroke-width="1.2"/>
+  <line x1="217" y1="432" x2="943" y2="432" stroke="{t["border_strong"]}" stroke-width="1.2"/>
+  <line x1="308" y1="432" x2="308" y2="452" stroke="{t["accent"]}" stroke-width="1.5" marker-end="url(#arrow-{theme_name})"/>
+  <line x1="852" y1="432" x2="852" y2="452" stroke="{t["accent"]}" stroke-width="1.5" marker-end="url(#arrow-{theme_name})"/>
 
-  <!-- Tier 3 Card -->
-  <text x="44" y="444" font-family="{MONO}" font-size="12" font-weight="600" fill="{t["accent"]}">Tier 3 · Edge Control Plane</text>
-  <rect x="44" y="452" width="1072" height="72" rx="12" fill="{t["bg_elevated"]}" stroke="{t["border"]}" stroke-width="1"/>
-  <text x="60" y="482" font-family="{MONO}" font-size="14.5" font-weight="700" fill="{t["text_primary"]}">integrity-landing</text>
+  <!-- Tier 3 Cards (2 repos) -->
+  <text x="44" y="448" font-family="{MONO}" font-size="12" font-weight="600" fill="{t["accent"]}">Tier 3 · Harness &amp; Platform Core (2 repos)</text>
+
+  <rect x="44" y="456" width="528" height="128" rx="12" fill="{t["bg_elevated"]}" stroke="{t["accent_border"]}" stroke-width="1"/>
+  <text x="60" y="484" font-family="{MONO}" font-size="14.5" font-weight="700" fill="{t["text_primary"]}">integrity-platform</text>
+  {p_core}
+  <text x="60" y="510" font-family="{SANS}" font-size="12.5" fill="{t["text_secondary"]}">Sub-2ms local Go execution firewall (integrityd), single-use Ed25519 JIT</text>
+  <text x="60" y="530" font-family="{SANS}" font-size="12.5" fill="{t["text_secondary"]}">GO-Tokens, Cloudflare TenantDO SQLite &amp; offline JWKS witness audit trails.</text>
+  {p_core_meta}
+
+  <rect x="588" y="456" width="528" height="128" rx="12" fill="{t["bg_elevated"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <text x="604" y="484" font-family="{MONO}" font-size="14.5" font-weight="700" fill="{t["text_primary"]}">neon-studio</text>
+  {p_neon}
+  <text x="604" y="510" font-family="{SANS}" font-size="12.5" fill="{t["text_secondary"]}">100% ToS-compliant local Gemini harness with Unified SQLite WAL, CAS diff</text>
+  <text x="604" y="530" font-family="{SANS}" font-size="12.5" fill="{t["text_secondary"]}">rewind, fail-closed Security HUD clamping &amp; SHA-256 P0 audit ledger.</text>
+  {p_neon_meta}
+
+  <!-- Connectors Tier 3 -> Tier 4 -->
+  <line x1="308" y1="584" x2="308" y2="612" stroke="{t["accent"]}" stroke-width="1.5" marker-end="url(#arrow-{theme_name})"/>
+  <line x1="852" y1="584" x2="852" y2="612" stroke="{t["accent"]}" stroke-width="1.5" marker-end="url(#arrow-{theme_name})"/>
+
+  <!-- Tier 4 Card (1 repo) -->
+  <text x="44" y="608" font-family="{MONO}" font-size="12" font-weight="600" fill="{t["accent"]}">Tier 4 · Edge Control Plane (1 repo)</text>
+  <rect x="44" y="616" width="1072" height="72" rx="12" fill="{t["bg_elevated"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <text x="60" y="646" font-family="{MONO}" font-size="14.5" font-weight="700" fill="{t["text_primary"]}">integrity-landing</text>
   {p_edge}
-  <text x="60" y="506" font-family="{SANS}" font-size="12.5" fill="{t["text_secondary"]}">Global Cloudflare Pages UI, Edge Control Plane API (Fleet PANIC, Cloud Witness, Creem licensing) &amp; Platform 2.0 Strangler Proxy.</text>
+  <text x="60" y="670" font-family="{SANS}" font-size="12.5" fill="{t["text_secondary"]}">Global Cloudflare Pages UI, Edge Control Plane API (Fleet PANIC, Cloud Witness, Creem licensing, Bot Radar v2.3) &amp; Strangler Proxy.</text>
   {p_edge_meta}
 </svg>
 '''
