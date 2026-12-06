@@ -107,16 +107,16 @@ def pill(
 def build_hero(theme_name: str) -> str:
     t = THEMES[theme_name]
     repos = [
-        ("agent-killswitch", "OS process-tree emergency stop & firewall cutoff", "Python · v0.3.1"),
-        ("agent-token-forensics", "Read-only JSONL cache-cliff & loop analyzer", "Python · v0.1.1"),
-        ("evidence-gate", "SHA-256 digest-bound verification & anti-loop FSM", "Python · v0.1.1"),
-        ("integrity-web-gate", "Safe 3-tier web driver & execution firewall MCP", "Python · MCP"),
-        ("integrity-platform", "Go <2ms integrityd + DO SQLite + Ed25519 JWKS", "Go + CF DO"),
-        ("neon-studio", "Fail-closed local Gemini harness & CAS patches", "MIT · v0.3.0"),
+        ("agent-killswitch", "OS process-tree emergency stop & firewall cutoff", "Python · v0.3.3"),
+        ("agent-token-forensics", "Read-only JSONL cache-cliff & loop analyzer", "Python · v0.2.0"),
+        ("evidence-gate", "SHA-256 digest-bound verification & anti-loop FSM", "Python · v0.1.2"),
+        ("integrity-web-gate", "Safe 3-tier web driver & execution firewall MCP", "Python · v0.2.0"),
+        ("integrity-platform", "Go <2ms integrityd + DO SQLite + Ed25519 JWKS", "Go · v2.0-a2"),
+        ("neon-studio", "Fail-closed local Gemini harness & SQLite WAL", "MIT · v0.5.0"),
         ("integrity-landing", "Global Pages UI & Edge Control Plane API", "CF Pages · v1.3"),
     ]
 
-    p1, w1 = pill(44, 214, "7 open-source repos", t, variant="accent", width=158)
+    p1, w1 = pill(44, 214, "10 open-source repos", t, variant="accent", width=164)
     p2, w2 = pill(44 + w1 + 10, 214, "Windows · Linux · macOS", t, width=188)
     p3, _ = pill(44 + w1 + 10 + w2 + 10, 214, "MIT", t, width=48)
 
@@ -139,7 +139,7 @@ def build_hero(theme_name: str) -> str:
             f'{tag_svg}'
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 400" role="img" aria-label="BlackBadHope Integrity Harness — 7 Open-Source Repositories">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 400" role="img" aria-label="BlackBadHope Integrity Harness — 10 Open-Source Repositories">
   <defs>
     <pattern id="grid-{theme_name}" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="1.5" cy="1.5" r="1" fill="{t["grid_dot"]}" opacity="{t["grid_opacity"]}"/>
@@ -173,7 +173,7 @@ def build_hero(theme_name: str) -> str:
   <!-- Right 7-Repo Index Card -->
   <rect x="544" y="40" width="572" height="320" rx="12" fill="{t["bg_elevated"]}" stroke="{t["border"]}" stroke-width="1"/>
   <line x1="544" y1="80" x2="1116" y2="80" stroke="{t["border"]}" stroke-width="1"/>
-  <text x="564" y="64" font-family="{MONO}" font-size="12" font-weight="600" fill="{t["text_secondary"]}">integrity-harness / 7 public repositories</text>
+  <text x="564" y="64" font-family="{MONO}" font-size="12" font-weight="600" fill="{t["text_secondary"]}">integrity-harness / 10 public repositories</text>
   <text x="1096" y="64" text-anchor="end" font-family="{MONO}" font-size="12" font-weight="600" fill="{t["accent"]}">integrityharness.dev</text>
 
   {''.join(rows_svg)}
@@ -185,10 +185,10 @@ def build_ecosystem(theme_name: str) -> str:
     t = THEMES[theme_name]
 
     tier1 = [
-        ("agent-killswitch", "OS process-tree emergency stop", "Blocks LLM resume (exit 3)", "Python stdlib · 66 tests"),
-        ("agent-token-forensics", "Read-only JSONL cost forensics", "Finds cache cliffs & retry loops", "Python stdlib · 39 tests"),
-        ("evidence-gate", "SHA-256 digest-bound test gates", "Halts re-runs on unchanged trees", "Python stdlib · 35 tests"),
-        ("integrity-web-gate", "Safe 3-tier web driver MCP", "Execution firewall for web UIs", "Python · MIT · MCP"),
+        ("agent-killswitch", "OS process-tree emergency stop", "Blocks LLM resume (exit 3)", "v0.3.3 · 103 tests"),
+        ("agent-token-forensics", "Read-only JSONL cost forensics", "Finds cache cliffs & retry loops", "v0.2.0 · 41 tests"),
+        ("evidence-gate", "SHA-256 digest-bound test gates", "Halts re-runs on unchanged trees", "v0.1.2 · 36 tests"),
+        ("integrity-web-gate", "Safe 3-tier web driver MCP", "Execution firewall for web UIs", "v0.2.0 · 45 tests"),
     ]
 
     t1_cards: list[str] = []
@@ -204,15 +204,15 @@ def build_ecosystem(theme_name: str) -> str:
         )
 
     p_core, _ = pill(422, 302, "Platform 2.0 Core", t, variant="accent", width=134, height=24, font_size=11.5)
-    p_core_meta, _ = pill(60, 384, "Go 1.23 + Node 24 · 34 tests · Ed25519 JWKS · 0 runtime deps", t, width=496, height=24, font_size=11.5)
+    p_core_meta, _ = pill(60, 384, "Go 1.23 + Node 24 · 37 tests · Ed25519 JWKS · 0 runtime deps", t, width=496, height=24, font_size=11.5)
 
     p_neon, _ = pill(984, 302, "Local Harness", t, width=116, height=24, font_size=11.5)
-    p_neon_meta, _ = pill(604, 384, "MIT · v0.3.0 · Local Gemini API / CLI + optional Web UI", t, width=496, height=24, font_size=11.5)
+    p_neon_meta, _ = pill(604, 384, "MIT · v0.5.0 · 98 tests · Local Gemini API / CLI + Web UI", t, width=496, height=24, font_size=11.5)
 
     p_edge, _ = pill(228, 466, "integrityharness.dev", t, variant="accent", width=164, height=24, font_size=11.5)
-    p_edge_meta, _ = pill(816, 480, "CF Pages + Functions · v1.3.0 · 38 tests", t, width=284, height=24, font_size=11.5)
+    p_edge_meta, _ = pill(816, 480, "CF Pages + Functions · v1.3.0 · 73 tests", t, width=284, height=24, font_size=11.5)
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 556" role="img" aria-label="Integrity Harness 7-Repository Ecosystem Architecture Map">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 556" role="img" aria-label="Integrity Harness 10-Repository Ecosystem Architecture Map">
   <defs>
     <pattern id="eco-grid-{theme_name}" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="1.5" cy="1.5" r="1" fill="{t["grid_dot"]}" opacity="{t["grid_opacity"]}"/>
@@ -227,7 +227,7 @@ def build_ecosystem(theme_name: str) -> str:
   <rect x="17" y="17" width="1126" height="522" rx="15" fill="url(#eco-grid-{theme_name})"/>
 
   <!-- Header -->
-  <text x="44" y="54" font-family="{SANS}" font-size="22" font-weight="700" letter-spacing="-0.02em" fill="{t["text_primary"]}">Integrity Harness Ecosystem (7 Open-Source Repositories)</text>
+  <text x="44" y="54" font-family="{SANS}" font-size="22" font-weight="700" letter-spacing="-0.02em" fill="{t["text_primary"]}">Integrity Harness Ecosystem (10 Open-Source Repositories)</text>
   <text x="44" y="76" font-family="{SANS}" font-size="13.5" fill="{t["text_secondary"]}">Three defense tiers spanning local OS &amp; web guardrails, harness &amp; execution firewall core, and global edge control plane.</text>
 
   <!-- Tier 1 Label & Cards -->
@@ -277,7 +277,7 @@ def build_ecosystem(theme_name: str) -> str:
 
 def build_banner(theme_name: str) -> str:
     t = THEMES[theme_name]
-    p_right, _ = pill(796, 78, "7 open-source repos · integrityharness.dev", t, variant="accent", width=316, height=28, font_size=12.0)
+    p_right, _ = pill(790, 78, "10 open-source repos · integrityharness.dev", t, variant="accent", width=322, height=28, font_size=12.0)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 180" role="img" aria-label="BlackBadHope Integrity Harness">
   <defs>
     <pattern id="ban-grid-{theme_name}" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -319,7 +319,7 @@ def main() -> None:
 
     badges = {
         "badge-site.svg": ("Control Plane", "integrityharness.dev", True),
-        "badge-repos.svg": ("Open-Source", "7 public repos", True),
+        "badge-repos.svg": ("Open-Source", "10 public repos", True),
         "badge-os.svg": ("Platforms", "Windows · Linux · macOS", False),
         "badge-deps.svg": ("CLI Tools", "Python stdlib · 0 deps", False),
         "badge-license.svg": ("License", "MIT", False),

@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://integrityharness.dev"><img src="docs/assets/badge-site.svg" alt="Control Plane: integrityharness.dev"></a>
-  <img src="docs/assets/badge-repos.svg" alt="Open-Source: 7 public repos">
+  <img src="docs/assets/badge-repos.svg" alt="Open-Source: 10 public repos">
   <img src="docs/assets/badge-os.svg" alt="Platforms: Windows · Linux · macOS">
   <img src="docs/assets/badge-deps.svg" alt="CLI Tools: Python stdlib · 0 deps">
   <img src="docs/assets/badge-license.svg" alt="License: MIT">
@@ -39,7 +39,7 @@ Prompt-only guardrails fail in long autonomous sessions. Real safety belongs at 
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/ecosystem-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/ecosystem-light.svg">
-    <img src="docs/assets/ecosystem-light.svg" alt="Integrity Harness 7-Repository Ecosystem Architecture Map" width="100%">
+    <img src="docs/assets/ecosystem-light.svg" alt="Integrity Harness 10-Repository Ecosystem Architecture Map" width="100%">
   </picture>
 </p>
 
@@ -58,7 +58,7 @@ Prompt-only guardrails fail in long autonomous sessions. Real safety belongs at 
 | **[neon-studio](https://github.com/BlackBadHope/neon-studio)** | 100% Google ToS-compliant fail-closed local Gemini coding harness (**Official Gemini API**, **Official CLI**, **HITL Copy-Paste Bridge**) with Unified SQLite WAL store (Prompt Queue, Checkpoints & 1-click CAS Diff Rewind), fail-closed Security HUD clamping, Kahn Swarm Core, secret scrubber, Scoped GO-gates & SHA-256 P0 ledger. | MIT · Python 3.10+ stdlib (0 core deps) · `v0.5.0` · 98 tests · Install via `git+https://...` |
 | **[swarm-consensus-kit](https://github.com/BlackBadHope/swarm-consensus-kit)** | Zero-dependency orthogonal multi-agent consensus scoring (`0.41 ms`) & fail-closed compaction (`0.14 ms`) primitives for swarm verification gates. | MIT · Python 3.10+ stdlib · `v0.2.0` · 30 tests · Install via `git+https://...` |
 | **[uroboros-audit-kit](https://github.com/BlackBadHope/uroboros-audit-kit)** | Static/corridor T0 security & integrity audit primitives with linear-time secret redaction (`200 KB` in `70.4 ms`) and cross-platform UTF-8 safety. | MIT · Python 3.10+ stdlib · `v0.1.1` · 20 tests · Install via `git+https://...` |
-| **[integrity-landing](https://github.com/BlackBadHope/integrity-landing)** | Global Cloudflare Pages UI (`integrityharness.dev`), Edge Control Plane API (Fleet PANIC, Cloud Witness, Creem licensing, **7-platform Zero-LLM Bot Radar v2.3** for X/Bluesky/GitHub/Dev Forums/Habr + 643-account Prototype Index) & Platform 2.0 Strangler Proxy. | MIT · Cloudflare Pages + Functions · 68 tests (60 JS + 8 Py) |
+| **[integrity-landing](https://github.com/BlackBadHope/integrity-landing)** | Global Cloudflare Pages UI (`integrityharness.dev`), Edge Control Plane API (Fleet PANIC, Cloud Witness, Creem licensing, **7-platform Zero-LLM Bot Radar v2.3** for X/Bluesky/GitHub/Dev Forums/Habr + 643-account Prototype Index) & Platform 2.0 Strangler Proxy. | MIT · Cloudflare Pages + Functions · 73 passing (65/66 JS + 8 Py) |
 
 ### Verified Local Hook Performance (Dec 2026 · 25 Optimization Waves)
 
