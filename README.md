@@ -7,8 +7,8 @@ Building **[Integrity Harness](https://integrityharness.dev)**: deterministic, f
 | Pillar | Repository | PyPI | Role |
 | :--- | :--- | :--- | :--- |
 | **Audit** | [`agent-token-forensics`](https://github.com/BlackBadHope/agent-token-forensics) | `pipx install agent-token-forensics` | Offline JSONL token, prompt-cache miss, and runaway loop forensics (zero cloud upload) |
-| **Guard** | [`agent-killswitch`](https://github.com/BlackBadHope/agent-killswitch) | `pipx install agent-killswitch` | OS process-tree emergency killswitch and fail-closed budget/loop circuit breakers |
-| **Verify** | [`evidence-gate`](https://github.com/BlackBadHope/evidence-gate) | `pipx install evidence-gate` | SHA-256 digest-bound test execution cache and deterministic verification gate |
+| **Guard** | [`agent-killswitch`](https://github.com/BlackBadHope/agent-killswitch) | `pipx install integrity-killswitch` | OS process-tree emergency killswitch and fail-closed budget/loop circuit breakers |
+| **Verify** | [`evidence-gate`](https://github.com/BlackBadHope/evidence-gate) | `pipx install integrity-evidence-gate` | SHA-256 digest-bound test execution cache and deterministic verification gate |
 
 #### Formal Systems Research
 
