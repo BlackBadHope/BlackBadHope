@@ -20,6 +20,6 @@
   <rect x="0.5" y="0.5" width="118" height="23" rx="6" fill="var(--bg-l)" stroke="var(--bd)" stroke-width="1"/>
   <path d="M 71 1 H 113 A 5 5 0 0 1 118 6 V 18 A 5 5 0 0 1 113 23 H 71 Z" fill="var(--bg-r)"/>
   <line x1="71" y1="1" x2="71" y2="23" stroke="var(--bd)" stroke-width="1"/>
-  <text x="35.5" y="16" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="var(--fg-l)">License</text>
-  <text x="95.0" y="16" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="var(--fg-r)">MIT</text>
+  <text x="35.5" y="16" text-anchor="middle" font-family="'Onest', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="var(--fg-l)">License</text>
+  <text x="95.0" y="16" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="var(--fg-r)">MIT</text>
 </svg>

@@ -15,66 +15,64 @@ from pathlib import Path
 
 OUT_DIR = Path(__file__).resolve().parent
 
-SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+SANS = "'Onest', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
 THEMES = {
     "dark": {
-        "bg_canvas": "#0d1117",
-        "bg_surface": "#161b22",
-        "bg_tier": "#12171e",
-        "bg_elevated": "#1c2128",
-        "bg_inset": "#0d1117",
-        "border": "#30363d",
-        "border_strong": "#484f58",
-        "text_primary": "#f0f6fc",
-        "text_secondary": "#9198a1",
-        "text_muted": "#8b949e",
-        "grid_dot": "#21262d",
-        "grid_opacity": "0.45",
-        "accent": "#58a6ff",
-        "accent_fill": "rgba(88,166,255,0.12)",
-        "accent_border": "rgba(88,166,255,0.38)",
-        "pass_text": "#3fb950",
-        "pass_fill": "rgba(63,185,80,0.12)",
-        "pass_border": "rgba(63,185,80,0.35)",
+        "bg_canvas": "#0b0f17",
+        "bg_surface": "#131a26",
+        "bg_tier": "#0f1520",
+        "bg_elevated": "#192233",
+        "bg_inset": "#080c13",
+        "border": "#243044",
+        "border_strong": "#64748b",
+        "text_primary": "#e6edf3",
+        "text_secondary": "#94a3b8",
+        "text_muted": "#94a3b8",
+        "grid_dot": "#243044",
+        "grid_opacity": "0.50",
+        "accent": "#38bdf8",
+        "accent_fill": "rgba(56,189,248,0.12)",
+        "accent_border": "rgba(56,189,248,0.38)",
+        "pass_text": "#00e599",
+        "pass_fill": "rgba(0,229,153,0.12)",
+        "pass_border": "rgba(0,229,153,0.38)",
     },
     "light": {
         "bg_canvas": "#ffffff",
-        "bg_surface": "#f6f8fa",
-        "bg_tier": "#f0f3f6",
+        "bg_surface": "#f8fafc",
+        "bg_tier": "#f1f5f9",
         "bg_elevated": "#ffffff",
-        "bg_inset": "#f6f8fa",
-        "border": "#d0d7de",
-        "border_strong": "#afb8c1",
-        "text_primary": "#1f2328",
-        "text_secondary": "#57606a",
-        "text_muted": "#57606a",
-        "grid_dot": "#e6ebf1",
-        "grid_opacity": "0.65",
-        "accent": "#0969da",
-        "accent_fill": "#ddf4ff",
-        "accent_border": "#80ccff",
-        "pass_text": "#1a7f37",
-        "pass_fill": "#dafbe1",
-        "pass_border": "#82e596",
+        "bg_inset": "#f8fafc",
+        "border": "#cbd5e1",
+        "border_strong": "#475569",
+        "text_primary": "#0f172a",
+        "text_secondary": "#475569",
+        "text_muted": "#475569",
+        "grid_dot": "#cbd5e1",
+        "grid_opacity": "0.55",
+        "accent": "#0369a1",
+        "accent_fill": "#e0f2fe",
+        "accent_border": "#7dd3fc",
+        "pass_text": "#007a52",
+        "pass_fill": "#d1fae5",
+        "pass_border": "#6ee7b7",
     },
 }
 
 
 def shield_mark(x: int, y: int, t: dict[str, str], size: int = 40) -> str:
-    """Clean 1.5px-stroke geometric shield/hexagonal lattice brand mark."""
-    cx = x + size / 2
-    cy = y + size / 2
+    """Integrity Harness 3-bar chamfered hexagonal Gate Mark (16px & 1-bit safe)."""
+    s = size / 64.0
     return (
         f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="10" '
-        f'fill="{t["accent_fill"]}" stroke="{t["accent_border"]}" stroke-width="1"/>'
-        f'<path d="M {cx:.1f} {y + 8:.1f} L {x + size - 9:.1f} {y + 13:.1f} '
-        f'V {y + 22:.1f} C {x + size - 9:.1f} {y + 28.5:.1f} {cx:.1f} {y + 32.5:.1f} {cx:.1f} {y + 32.5:.1f} '
-        f'C {cx:.1f} {y + 32.5:.1f} {x + 9:.1f} {y + 28.5:.1f} {x + 9:.1f} {y + 22:.1f} '
-        f'V {y + 13:.1f} Z" fill="none" stroke="{t["accent"]}" stroke-width="1.6" stroke-linejoin="round"/>'
-        f'<path d="M {cx - 5:.1f} {cy + 0.5:.1f} L {cx - 1.5:.1f} {cy + 4:.1f} L {cx + 5.5:.1f} {cy - 3.5:.1f}" '
-        f'fill="none" stroke="{t["accent"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+        f'fill="{t["bg_inset"]}" stroke="{t["border_strong"]}" stroke-width="1"/>'
+        f'<g transform="translate({x},{y}) scale({s:.4f})">'
+        f'<path d="M23 11H15L7 23V41L15 53H23V45H18L14 39V25L18 19H23V11Z" fill="{t["accent"]}"/>'
+        f'<rect x="28" y="11" width="8" height="42" rx="1.5" fill="{t["pass_text"]}"/>'
+        f'<path d="M41 11H49L57 23V41L49 53H41V45H46L50 39V25L46 19H41V11Z" fill="{t["accent"]}"/>'
+        f'</g>'
     )
 
 

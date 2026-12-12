@@ -20,6 +20,6 @@
   <rect x="0.5" y="0.5" width="271" height="23" rx="6" fill="var(--bg-l)" stroke="var(--bd)" stroke-width="1"/>
   <path d="M 85 1 H 266 A 5 5 0 0 1 271 6 V 18 A 5 5 0 0 1 266 23 H 85 Z" fill="var(--bg-r)"/>
   <line x1="85" y1="1" x2="85" y2="23" stroke="var(--bd)" stroke-width="1"/>
-  <text x="42.5" y="16" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="var(--fg-l)">Platforms</text>
-  <text x="178.5" y="16" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="var(--fg-r)">Windows · Linux · macOS</text>
+  <text x="42.5" y="16" text-anchor="middle" font-family="'Onest', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="var(--fg-l)">Platforms</text>
+  <text x="178.5" y="16" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="var(--fg-r)">Windows · Linux · macOS</text>
 </svg>

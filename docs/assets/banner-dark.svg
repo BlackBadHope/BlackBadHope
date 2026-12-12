@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 180" role="img" aria-label="BlackBadHope Integrity Harness">
   <defs>
     <pattern id="ban-grid-dark" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="1" fill="#21262d" opacity="0.45"/>
+      <circle cx="1.5" cy="1.5" r="1" fill="#243044" opacity="0.50"/>
     </pattern>
   </defs>
-  <rect width="1160" height="180" fill="#0d1117"/>
-  <rect x="16" y="16" width="1128" height="148" rx="16" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <rect width="1160" height="180" fill="#0b0f17"/>
+  <rect x="16" y="16" width="1128" height="148" rx="16" fill="#131a26" stroke="#243044" stroke-width="1"/>
   <rect x="17" y="17" width="1126" height="146" rx="15" fill="url(#ban-grid-dark)"/>
-  <rect x="48" y="69" width="42" height="42" rx="10" fill="rgba(88,166,255,0.12)" stroke="rgba(88,166,255,0.38)" stroke-width="1"/><path d="M 69.0 77.0 L 81.0 82.0 V 91.0 C 81.0 97.5 69.0 101.5 69.0 101.5 C 69.0 101.5 57.0 97.5 57.0 91.0 V 82.0 Z" fill="none" stroke="#58a6ff" stroke-width="1.6" stroke-linejoin="round"/><path d="M 64.0 90.5 L 67.5 94.0 L 74.5 86.5" fill="none" stroke="#58a6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="108" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.02em" fill="#f0f6fc">BlackBadHope · Integrity Harness</text>
-  <text x="108" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#9198a1">Mechanical OS-level safety, token forensics, cryptographic evidence gates &amp; cross-host governance.</text>
-  <rect x="790" y="78" width="322" height="28" rx="6" fill="rgba(88,166,255,0.12)" stroke="rgba(88,166,255,0.38)" stroke-width="1"/><text x="951.0" y="96.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.0" font-weight="600" fill="#58a6ff">10 open-source repos · integrityharness.dev</text>
+  <rect x="48" y="69" width="42" height="42" rx="10" fill="#080c13" stroke="#64748b" stroke-width="1"/><g transform="translate(48,69) scale(0.6562)"><path d="M23 11H15L7 23V41L15 53H23V45H18L14 39V25L18 19H23V11Z" fill="#38bdf8"/><rect x="28" y="11" width="8" height="42" rx="1.5" fill="#00e599"/><path d="M41 11H49L57 23V41L49 53H41V45H46L50 39V25L46 19H41V11Z" fill="#38bdf8"/></g>
+  <text x="108" y="86" font-family="'Onest', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.02em" fill="#e6edf3">BlackBadHope · Integrity Harness</text>
+  <text x="108" y="112" font-family="'Onest', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#94a3b8">Mechanical OS-level safety, token forensics, cryptographic evidence gates &amp; cross-host governance.</text>
+  <rect x="790" y="78" width="322" height="28" rx="6" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.38)" stroke-width="1"/><text x="951.0" y="96.2" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.0" font-weight="600" fill="#38bdf8">10 open-source repos · integrityharness.dev</text>
 </svg>
