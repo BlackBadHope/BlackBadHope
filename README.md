@@ -10,6 +10,7 @@ Building deterministic, fail-closed control planes, execution forensics, and sta
 
 | Repository | Focus | Stack / License |
 | --- | --- | --- |
+| [**prburn**](https://github.com/BlackBadHope/prburn) | Live browser-based AI-PR slop, 48h hunk-thrash & CI burn auditor ([prburn.pages.dev](https://prburn.pages.dev)) with 800-PR flagship benchmark, offline JSON mode, and drop-in CI killswitches. | Vanilla ESM · 0 deps · MIT |
 | [**causal-damper**](https://github.com/BlackBadHope/causal-damper) | Zero-dep read-only GitHub PR forensics CLI measuring AI-agent PR abandonment, hunk thrashing, bot reverts, and unreviewed merges (includes 300-PR live benchmark). | Node &ge;20 · 0 deps · MIT |
 | [**integrity-harness**](https://github.com/BlackBadHope/integrity-harness) | Zero-dependency Control & Verification Plane (`waveproof` v1.0.0) for stateless K-way LLM worker waves, byte-exact KV prefix invariance, `LIVE_PROOF` receipts, and 3-primitive stdio MCP server. | Python &ge;3.11 · 0 deps · Apache-2.0 |
 | [**cloud-stateless-worker-waves**](https://github.com/BlackBadHope/cloud-stateless-worker-waves) | *The Missing Middle of Agentic Compute* (Systems Paper v5.1): analytical & simulation suite for elastic cloud-side stateless worker waves (`:streamFanoutWave`), LaTeX + deterministic verifier. | Python &ge;3.12 · LaTeX |
