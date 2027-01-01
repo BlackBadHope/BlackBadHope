@@ -4,7 +4,7 @@ I'm a solo systems and AI infrastructure engineer (GitHub account since July 201
 
 In late 2026 I started extracting and open-sourcing standalone, zero-dependency components from my private production automation stack. Every repository below runs locally without cloud lock-in or vendor API keys unless explicitly noted.
 
-[integrityharness.dev/telemetry](https://integrityharness.dev/telemetry) · [LinkedIn](https://www.linkedin.com/in/ilia-pikalov-312b73376) · [X `@BadBlackHope`](https://x.com/BadBlackHope) · [HuggingFace `BlackHope`](https://huggingface.co/datasets/BlackHope/agentops-10d)
+[integrityharness.dev/evolution](https://integrityharness.dev/evolution) · [24h telemetry](https://integrityharness.dev/telemetry) · [LinkedIn](https://www.linkedin.com/in/ilia-pikalov-312b73376) · [X `@BadBlackHope`](https://x.com/BadBlackHope) · [HuggingFace `BlackHope`](https://huggingface.co/datasets/BlackHope/agentops-10d)
 
 ---
 
@@ -24,7 +24,7 @@ In late 2026 I started extracting and open-sourcing standalone, zero-dependency 
 
 ## Multi-Agent Telemetry & Anti-Blindspot Proof ([integrityharness.dev/telemetry](https://integrityharness.dev/telemetry))
 
-Anonymized 24-hour production multi-agent fleet telemetry paired with a 144-run `LIVE_DIRECT` XYZ Matrix factorial audit (`HV = 0.5469`, `0` drift, `LEAKS = 0`):
+Multi-week production multi-agent telemetry (**`840,297` MCP calls · `35,114` dispatches · `4,675` shifts / `0` errors · `0` CAPTCHA · `18×` Dec 28 conflict collapse** — full charts & legacy `v0 -> v7` history at [**integrityharness.dev/evolution**](https://integrityharness.dev/evolution)) paired with our 144-run `LIVE_DIRECT` XYZ Matrix audit (`HV = 0.5469`, `0` drift, `LEAKS = 0`):
 
 | Metric | Verified Value | What It Proves |
 | --- | --- | --- |
