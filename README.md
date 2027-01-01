@@ -12,6 +12,7 @@ In late 2026 I started extracting and open-sourcing standalone, zero-dependency 
 
 | Repository | What I Built | Stack / License |
 | --- | --- | --- |
+| [**integrity-suite**](https://github.com/BlackBadHope/integrity-suite) | **Local execution guardrails & MCP safety kernel for coding agents** — append-only SQLite WAL (`BEFORE UPDATE`/`DELETE` triggers), cross-platform Path Jail, `fcntl`/`msvcrt` peer write locks, AST Goodhart test-cheat detector, Zero-Echo secret scanner, and `<2 s` offline self-proof (`integrity demo`). | Python ≥3.10 · 0 deps · Apache-2.0 |
 | [**zml1**](https://github.com/BlackBadHope/zml1) | **172-line pure Python 3.12+ stdlib ONNX-DAG runtime** (`math.sumprod` + `math.erf`, `0 MiB` VRAM, zero NumPy/Torch/ORT at runtime, `3.85×` faster cold start vs ONNX Runtime `1.32.0`, `max_abs_diff = 3e-7`). | Python ≥3.12 · 0 deps · MIT |
 | [**integrity-harness**](https://github.com/BlackBadHope/integrity-harness) | Zero-dependency control and verification plane (`waveproof`) for stateless K-way LLM worker waves, byte-exact KV prefix invariance, and anti-test-tampering `LIVE_PROOF` stdio MCP receipts. | Python ≥3.11 · 0 deps · Apache-2.0 |
 | [**agentops-10d**](https://github.com/BlackBadHope/agentops-10d) | **10 days of real production multi-agent swarm telemetry** (`30,918` rows, `LEAKS=0`, Zenodo DOI `10.5281/zenodo.25316448`): `77.6%–80.1%` queue-wall bottleneck, 433 blind Red-Team waves, 2×2 MCP ablation, and 21,711 zero-VRAM guardrail events. | Python · Dataset · CC-BY-4.0 / Apache-2.0 |
@@ -36,13 +37,16 @@ In late 2026 I started extracting and open-sourcing standalone, zero-dependency 
 ## Verify Locally in 10 Seconds
 
 ```bash
-# 1. Zero-dependency 172-line stdlib ONNX runtime (runs under python -S with zero site-packages)
+# 1. Local execution guardrails offline hostile self-proof (~1.8s, 0 deps, 0 API keys)
+git clone https://github.com/BlackBadHope/integrity-suite && cd integrity-suite && pip install -e . && integrity demo
+
+# 2. Zero-dependency 172-line stdlib ONNX runtime (runs under python -S with zero site-packages)
 git clone https://github.com/BlackBadHope/zml1 && cd zml1 && python -S tests/test_zml1.py
 
-# 2. Zero-cost local WaveProof replay (real unittest subprocesses, SHA-256 receipts)
+# 3. Zero-cost local WaveProof replay (real unittest subprocesses, SHA-256 receipts)
 pip install integrity-harness && waveproof --replay --k 10 --export-receipt receipt.json
 
-# 3. Verify AgentOps-10D schemas, SHA-256 manifest, and LEAKS=0 offline
+# 4. Verify AgentOps-10D schemas, SHA-256 manifest, and LEAKS=0 offline
 git clone https://github.com/BlackBadHope/agentops-10d && cd agentops-10d && python scripts/verify_dataset.py --skip-ner-offline-only
 ```
 
